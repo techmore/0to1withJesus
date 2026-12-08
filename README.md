@@ -9,7 +9,7 @@ Static GitHub Pages site for a beginner-friendly, comprehensive guide to Jesus, 
 - `index.html` for the home hub and resource library
 - `reference.html` for vocabulary, Bible books in order, people, locations, timeline, Christian traditions, and quizzes
 - `roadmap.html` for the interactive mastery tree and long-form learning path
-- [Ministry self-study and sermon practice](https://techmore.github.io/0to1withJesus/roadmap.html#ministry-study) includes the twelve-week fellowship path, seminary reading course, and [printable review sheet](study/sermon-review.txt). Maintain the public curriculum in the roadmap.
+- [Ministry self-study and sermon practice](https://techmore.github.io/0to1withJesus/roadmap.html#ministry-study) includes the twelve-week fellowship path, seminary reading course, and [printable review sheet](study/sermon-review.txt). Maintain the four annual courses in year-1.html through year-4.html. The roadmap indexes them and forwards earlier lesson bookmarks. Selecting a lesson title saves its position per year on this device.
 - `quizzes.md` for quiz coverage planning, canon/chapter inventory, and source references
 
 ## Reference experience
