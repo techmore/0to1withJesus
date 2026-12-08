@@ -33,6 +33,7 @@ const pages = [
   { file: 'reference.html', title: 'Reference Guide | Jesus Guide', entry: './reference.js' },
   { file: 'quiz-study.html', title: 'Quiz Study Guide | Jesus Guide', entry: './quiz-study.js' },
   { file: 'roadmap.html', title: 'Mastery Roadmap | Jesus Guide', entry: './roadmap.js' },
+  { file: 'latin.html', title: 'Latin through John | Jesus Guide', entry: './study-place.js' },
   { file: 'year-1.html', title: 'Year 1 | Jesus Guide', entry: './study-place.js' },
   { file: 'year-2.html', title: 'Year 2 | Jesus Guide', entry: './study-place.js' },
   { file: 'year-3.html', title: 'Year 3 | Jesus Guide', entry: './study-place.js' },

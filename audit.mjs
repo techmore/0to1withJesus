@@ -17,7 +17,7 @@ const read = (f) => readFile(new URL(f, root), 'utf8');
 
 const pages = [
   'index.html', 'resources.html', 'poetry.html', 'prayer.html', 'reference.html',
-  'quiz-study.html', 'roadmap.html', 'year-1.html', 'year-2.html', 'year-3.html', 'year-4.html', 'quizzes.html',
+  'quiz-study.html', 'roadmap.html', 'year-1.html', 'year-2.html', 'year-3.html', 'year-4.html', 'latin.html', 'quizzes.html',
   'quizzes/starter.html', 'quizzes/intermediate.html', 'quizzes/expert.html',
 ];
 const jsFiles = (await readdir(root)).filter((f) => f.endsWith('.js'));

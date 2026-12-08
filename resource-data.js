@@ -4,10 +4,10 @@ export const resources = [
   {
     title: "Read the Bible in Latin",
     category: "course",
-    copy: "Practice John 1 in the Vulgate with word-by-word grammar helps and study beginner Latin with the Open University.",
+    copy: "Translate the Gospel of John with readings from the Open University and UT Austin, worked answers and a final assessment.",
     tags: ["Latin", "Bible", "Vulgate", "Language"],
     links: [
-      { label: "Start the reading exercise", href: "./resources.html#latin" },
+      { label: "Open the Latin course", href: "./latin.html" },
       { label: "Read John 1", href: "https://sacralatina.com/books/john/chapters/1" },
     ],
   },

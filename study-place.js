@@ -1,5 +1,6 @@
 function setupStudyPlace() {
-  const year = document.querySelector("main[data-year]")?.dataset.year;
+  const latin = Boolean(document.querySelector('main[data-course="latin"]'));
+  const course = latin ? "latin" : document.querySelector("main[data-year]")?.dataset.year;
   const resume = document.querySelector("[data-resume]");
   const prefix = "jesus-guide:study-place:";
   const groups = [
@@ -12,6 +13,7 @@ function setupStudyPlace() {
     sections.flatMap(([name, count]) => Array.from({ length: count }, (_, i) => name + "-" + (i + 1)))
   ]));
   const controls = new Map();
+  const resumeKey = latin ? "latest:latin" : "latest";
   const memory = new Map();
   let temporary = false;
 
@@ -36,35 +38,37 @@ function setupStudyPlace() {
     }
   }
 
-  function progress(number) {
-    const lessons = lists[number];
-    const remaining = lessons.filter(id => read("done:" + number + ":" + id) !== "1");
+  function progress(track) {
+    const lessons = lists[track];
+    const remaining = lessons.filter(id => read("done:" + track + ":" + id) !== "1");
     const count = lessons.length - remaining.length;
     return { next: remaining[0], count, total: lessons.length,
       summary: count + " of " + lessons.length + " lessons complete (" + Math.round(100 * count / lessons.length) + "%)" };
   }
 
   function showProgress() {
-    const latest = read("latest");
+    const latest = read(resumeKey);
     for (const group of document.querySelectorAll("[data-year-progress]")) {
       group.textContent = progress(group.dataset.yearProgress).summary;
     }
-    const saved = year || (Object.hasOwn(lists, latest) && latest);
+    const saved = course || (Object.hasOwn(lists, latest) && latest);
     if (!resume) return;
     resume.hidden = !saved;
     if (!saved) return;
-    let number = saved;
-    if (!year && !progress(saved).next) number = Object.keys(lists).find(n => progress(n).next) || saved;
-    const state = progress(number);
+    let track = saved;
+    if (!course && !progress(saved).next) track = Object.keys(lists).find(n => progress(n).next) || saved;
+    const state = progress(track);
     const link = resume.querySelector("a");
-    link.href = "./year-" + number + ".html#" + (state.next || "lessons");
+    const path = latin ? "./latin.html" : "./year-" + track + ".html";
+    const name = latin ? "Latin" : "Year " + track;
+    link.href = path + "#" + (state.next || "lessons");
     const title = controls.get(state.next)?.title;
     link.textContent = state.next
-      ? "Continue Year " + number + " · " + (title || "Next unfinished lesson")
-      : "Review Year " + number + " · All lessons complete";
+      ? "Continue " + name + " · " + (title || "Next unfinished lesson")
+      : "Review " + name + " · All lessons complete";
     resume.hidden = false;
-    if (year) {
-      for (const [id, { input }] of controls) input.checked = read("done:" + year + ":" + id) === "1";
+    if (course) {
+      for (const [id, { input }] of controls) input.checked = read("done:" + course + ":" + id) === "1";
       const note = document.querySelector("[data-progress-note]");
       note.textContent = temporary ? "This browser cannot save progress. Checks last only on this page."
         : "Check off each lesson as you finish. Your progress is saved in this browser.";
@@ -83,7 +87,7 @@ function setupStudyPlace() {
       group.open = true;
       target.scrollIntoView({ behavior: "instant" });
     }
-    if (year && controls.has(target?.id)) write("latest", year);
+    if (course && controls.has(target?.id)) write(resumeKey, course);
     showProgress();
   }
 
@@ -99,15 +103,17 @@ function setupStudyPlace() {
     item.append(label);
     controls.set(item.id, { input, title });
     input.addEventListener("change", () => {
-      write("done:" + year + ":" + item.id, input.checked ? "1" : null);
-      write("latest", year);
+      write("done:" + course + ":" + item.id, input.checked ? "1" : null);
+      write(resumeKey, course);
       showProgress();
     });
   }
 
-  // A return through the year address resumes study; explicit book and lesson links take priority.
-  if (year && !location.hash && read("latest") === year) {
-    const next = progress(year).next;
+  if (latin) lists.latin = Array.from(controls.keys());
+
+  // Explicit book and lesson links take priority over automatic resume.
+  if (course && !location.hash && read(resumeKey) === course) {
+    const next = progress(course).next;
     if (next) location.replace("#" + next);
   }
   openPlace();
