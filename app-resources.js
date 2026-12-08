@@ -4,23 +4,43 @@ import { renderGroupedResources, renderResourceFilters, renderStarterResources }
 function setupResourceFilters() {
   const search = document.getElementById("resource-search");
   const chips = [...document.querySelectorAll("[data-filter]")];
-  const cards = [...document.querySelectorAll(".resource-card")];
+  const sections = document.querySelectorAll("[data-resource-section]");
+  const status = document.getElementById("resource-result");
+  const clear = document.getElementById("resource-clear");
 
   let activeFilter = "all";
 
   const apply = () => {
     const query = (search?.value || "").trim().toLowerCase();
 
-    cards.forEach((card) => {
-      const category = card.dataset.category || "";
-      const text = card.dataset.search || "";
-      const matchesFilter = activeFilter === "all" || category === activeFilter;
-      const matchesQuery = !query || text.includes(query);
-      card.style.display = matchesFilter && matchesQuery ? "" : "none";
+    const filtering = Boolean(query || activeFilter !== "all");
+    let matches = 0;
+    sections.forEach((section) => {
+      const featured = section.dataset.resourceSection === "featured";
+      let visible = 0;
+      section.querySelectorAll(".resource-card").forEach((card) => {
+        const show = (!filtering || !featured)
+          && (activeFilter === "all" || card.dataset.category === activeFilter)
+          && card.dataset.search.includes(query);
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      section.hidden = visible === 0;
+      if (!featured) matches += visible;
     });
+    status.textContent = filtering
+      ? (matches ? matches + (matches === 1 ? " resource found." : " resources found.") : "No matching resources. Try another word or clear the filters.")
+      : "";
+    clear.hidden = !filtering;
   };
 
   search?.addEventListener("input", apply);
+
+  clear.addEventListener("click", () => {
+    search.value = "";
+    chips.find(chip => chip.dataset.filter === "all").click();
+    search.focus();
+  });
 
   chips.forEach((chip) => {
     chip.addEventListener("click", () => {

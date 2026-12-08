@@ -50,9 +50,7 @@ export function renderGroupedResources(items) {
       <section class="resource-group resource-section" data-resource-section="${escapeHtml(key)}">
         <div class="resource-section-head">
           <div class="section-heading section-heading-wide">
-            <p class="eyebrow">${escapeHtml(label)}</p>
             <h2>${escapeHtml(label)}</h2>
-            <p>${escapeHtml(entries.length)} ${entries.length === 1 ? "resource" : "resources"} in this section.</p>
           </div>
         </div>
         <div class="grid resource-section-grid">

@@ -2732,3 +2732,6 @@ body.drawer-open {
   width: fit-content;
   font-weight: 600;
 }
+
+#resource-grid [hidden], #resource-clear[hidden] { display: none; }
+#resource-result:empty { margin: 0; }

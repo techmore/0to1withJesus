@@ -15,8 +15,8 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,400..900;1,14..32,400..900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261208-3" />
-    <script defer src="./topbar.js?v=20261208-3"></script>
+    <link rel="stylesheet" href="./styles.css?v=20261208-4" />
+    <script defer src="./topbar.js?v=20261208-4"></script>
   </head>
   <body>
     <a class="skip-link" href="#top">Skip to content</a>
@@ -54,51 +54,17 @@
     <main id="top" tabindex="-1" class="shell">
       <section class="page-hero dark-feature resource-hero">
         <div>
-          <p class="eyebrow">Resource library</p>
-          <h1>Find the next right resource without turning the homepage into a shelf.</h1>
-          <p class="lede">
-            Search across books, videos, courses, audio, and tools. Use this page when you know you
-            want more depth, but keep the homepage focused on the first journey.
-          </p>
+          <h1>Resource library</h1>
+          <p class="lede">Find books, videos, courses and listening guides by topic, title or teacher.</p>
         </div>
         <aside class="panel-card dark-card">
-          <p class="panel-kicker">Best first filter</p>
-          <p>Use Audio when you need a replacement for scrolling. Use Books or Course when you are ready to slow down.</p>
+          <h2>Looking for assigned readings?</h2>
+          <a href="./roadmap.html#ui-opportunities">Open your study year</a>
         </aside>
       </section>
 
-      <section id="latin" class="section card list-card" aria-labelledby="latin-heading">
-        <h2 id="latin-heading">Read the Bible in Latin</h2>
-        <p>Translate passages from John with free university readings and worked answers. The optional course keeps its own lesson checklist.</p>
-        <p><a class="button button-primary" href="./latin.html">Open Latin through John</a></p>
-        <p>For a Reformed seminary benchmark, Guy Prentiss Waters’s <a href="https://cdn.rts.edu/wp-content/uploads/2025/05/HT-6011-Syllabus-F25Jackson.pdf">Latin I syllabus (PDF)</a> shows how students practice vocabulary, parsing and translation for reading the Vulgate and Christian writers. The syllabus is free. Its assigned textbook is sold separately.</p>
-      </section>
-
-      <section class="section">
-        <div class="section-heading section-heading-wide">
-          <p class="eyebrow">Browse</p>
-          <h2>Search by title, topic, format, or teacher.</h2>
-          <p>Try one word first: John, poetry, Roman, Greek, formation, apologetics, or Hillsdale.</p>
-        </div>
-
-        <div class="grid grid-3 page-guide-grid">
-          <article class="card page-guide-card">
-            <span class="track-pill">1</span>
-            <h3>Start with one lane</h3>
-            <p>Choose audio, books, or video before mixing everything at once.</p>
-          </article>
-          <article class="card page-guide-card">
-            <span class="track-pill">2</span>
-            <h3>Search first</h3>
-            <p>One word is usually enough to cut the shelf down to size.</p>
-          </article>
-          <article class="card page-guide-card">
-            <span class="track-pill">3</span>
-            <h3>Pick one next step</h3>
-            <p>Stop after one resource and actually read or listen before opening another tab.</p>
-          </article>
-        </div>
-
+      <section class="section" aria-labelledby="browse-heading">
+        <h2 id="browse-heading">Browse resources</h2>
         <div class="resource-toolbar">
           <label class="search">
             <span>Search</span>
@@ -116,8 +82,17 @@
           </div>
         </div>
 
+        <p id="resource-result" role="status"></p>
+        <button type="button" class="chip" id="resource-clear" hidden>Clear search and filters</button>
         <div id="resource-grid" class="resource-grid"></div>
       </section>
+      <section id="latin" class="section card list-card" aria-labelledby="latin-heading">
+        <h2 id="latin-heading">Read the Bible in Latin</h2>
+        <p>Translate passages from John with free university readings and worked answers. The optional course keeps its own lesson checklist.</p>
+        <p><a class="button button-primary" href="./latin.html">Open Latin through John</a></p>
+        <p>For a Reformed seminary benchmark, Guy Prentiss Waters’s <a href="https://cdn.rts.edu/wp-content/uploads/2025/05/HT-6011-Syllabus-F25Jackson.pdf">Latin I syllabus (PDF)</a> shows how students practice vocabulary, parsing and translation for reading the Vulgate and Christian writers. The syllabus is free. Its assigned textbook is sold separately.</p>
+      </section>
+
     </main>
 
     <footer class="footer">
@@ -125,6 +100,6 @@
       <p><a href="https://techmore.github.io/">Part of Techmore</a></p>
     </footer>
 
-    <script type="module" src="./page-resources.js?v=20261208-3"></script>
+    <script type="module" src="./page-resources.js?v=20261208-4"></script>
   </body>
 </html>

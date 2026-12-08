@@ -15,8 +15,8 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,400..900;1,14..32,400..900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261208-3" />
-    <script defer src="./topbar.js?v=20261208-3"></script>
+    <link rel="stylesheet" href="./styles.css?v=20261208-4" />
+    <script defer src="./topbar.js?v=20261208-4"></script>
   </head>
   <body>
     <a class="skip-link" href="#top">Skip to content</a>
@@ -55,26 +55,22 @@
       <section class="hero">
         <div class="hero-copy">
           <h1>Read the Bible and study Christian theology</h1>
-          <p class="lede">New to the Bible? Begin with the Gospel of John. For the four-year theology course, open the Year 1 shelf and start with 2 Timothy.</p>
+          <p class="lede">Spend seven readings with the Gospel of John, or follow a four-year theology syllabus at your own pace.</p>
+          <p data-resume hidden><a class="button button-primary"></a></p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#first-seven-days">Begin with John</a>
-            <a class="button button-secondary" href="./roadmap.html#yearly-syllabus">Choose your study year</a>
-            <a class="button button-secondary" href="./year-1.html#year-one-books">Year 1 books in reading order</a>
-            <a class="button button-secondary" href="./year-1.html#sermon-review">Review a sermon</a>
+            <a class="button button-primary" href="#first-seven-days">Read John in seven days</a>
+            <a class="button button-secondary" href="./roadmap.html">Explore the theology curriculum</a>
           </div>
         </div>
 
         <aside class="hero-panel">
-          <p data-resume hidden><a></a></p>
           <div class="panel-card panel-card-glow">
-            <span class="panel-kicker">Quick path</span>
-            <ol class="steps">
-              <li>Read the Gospel of John.</li>
-              <li>Watch one overview video.</li>
-              <li>Compare a few translations.</li>
-              <li>Add one book and one course.</li>
-              <li>Repeat with Luke, Mark, Matthew, and Acts.</li>
-            </ol>
+            <h2>Study a biblical text</h2>
+            <ul class="steps">
+              <li><a href="./year-1.html#greek-1">New Testament Greek</a> · Year 1</li>
+              <li><a href="./year-2.html#hebrew-1">Biblical Hebrew</a> · Year 2</li>
+              <li><a href="./latin.html">Latin through John</a> · Optional course</li>
+            </ul>
           </div>
           <div class="panel-card panel-card-subtle">
             <p class="panel-kicker">What Christians mean by Jesus</p>
@@ -87,80 +83,39 @@
         </aside>
       </section>
 
-      <section id="bible-in-a-year" class="section bible-year-section">
-        <div class="bible-year-layout">
-          <div class="section-heading section-heading-wide">
-            <p class="eyebrow">Daily Listening Path</p>
-          <h2>Start listening to Scripture.</h2>
-            <p>
-              The Bible in a Year with Fr. Mike Schmitz is a full 365-episode listening path through
-              the Catholic Bible, with Scripture readings, short commentary, and prayer. It gives
-              people something better to open when they would normally drift into social media.
-            </p>
-            <div class="hero-actions bible-year-actions">
-              <a
-                class="button button-primary"
-                href="https://www.youtube.com/watch?v=JFbGuKTjlmc&list=PL0QzUlsjD3k3UnRBLz_Y3DYQGv-mQAqy0"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Open YouTube playlist</a>
-              <a
-                class="button button-secondary"
-                href="https://app.ascensionpress.com/podcasts/bible?utm_source=ascension-shopify&utm_medium=website"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Listen on Ascension</a>
-              <a
-                class="button button-secondary"
-                href="https://stthecla.com/wp-content/uploads/2021/09/Bible-in-a-Year-Reading-Plan.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Open reading plan PDF</a>
-            </div>
-          </div>
-
-          <aside class="bible-year-media" aria-label="Bible in a Year YouTube playlist">
-            <iframe
-              src="https://www.youtube.com/embed/videoseries?list=PL0QzUlsjD3k3UnRBLz_Y3DYQGv-mQAqy0"
-              title="The Bible in a Year with Fr. Mike Schmitz playlist"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-            ></iframe>
-          </aside>
+      <section id="first-seven-days" class="section first-path-section">
+        <div class="section-heading section-heading-wide">
+          <p class="eyebrow">The Way</p>
+          <h2>Your first 7 days with John.</h2>
+          <p>
+            A simple path for meeting Jesus in the Gospel of John. Read one portion, listen along,
+            answer one honest question, then keep going tomorrow.
+          </p>
         </div>
-
-        <div class="grid grid-3 bible-year-cards">
-          <article class="card card-quiet">
-            <h3>Why it works</h3>
-            <p>
-              Each daily episode is short enough to replace a scrolling session, but substantial
-              enough to build a real whole-Bible habit over time.
-            </p>
-          </article>
-          <article class="card card-quiet">
-            <h3>Use it</h3>
-            <ol class="steps">
-              <li>Put the playlist or podcast where your social apps usually win.</li>
-              <li>Listen while walking, driving, cleaning, or winding down.</li>
-              <li>Keep a Bible nearby when a passage makes you want to slow down.</li>
-              <li>If you miss days, resume from the next episode instead of quitting.</li>
-            </ol>
-          </article>
-          <article class="card card-quiet">
-            <h3>Know this</h3>
-            <p>
-              This is a Catholic reading plan using the RSV Second Catholic Edition and includes the
-              deuterocanonical books, so it is especially useful for understanding Catholic Scripture practice.
-            </p>
-          </article>
+        <div class="path-summary" hidden>
+          <div>
+            <span class="path-summary-label">Progress</span>
+            <strong id="path-progress-count">0 of 7 days</strong>
+          </div>
+          <button class="button button-secondary" type="button" id="path-reset">Reset progress</button>
+        </div>
+        <div class="first-days-grid" id="first-days-grid">
+          <ol>
+            <li><a href="https://www.biblegateway.com/passage/?search=John+1&amp;version=NIV">John 1</a> · Who does John say Jesus is?</li>
+            <li><a href="https://www.biblegateway.com/passage/?search=John+2-3&amp;version=NIV">John 2-3</a> · What does Jesus say a person needs?</li>
+            <li><a href="https://www.biblegateway.com/passage/?search=John+4&amp;version=NIV">John 4</a> · Who does Jesus welcome?</li>
+            <li><a href="https://www.biblegateway.com/passage/?search=John+5-6&amp;version=NIV">John 5-6</a> · What are people looking for from Jesus?</li>
+            <li><a href="https://www.biblegateway.com/passage/?search=John+7-10&amp;version=NIV">John 7-10</a> · Why do people divide over Jesus?</li>
+            <li><a href="https://www.biblegateway.com/passage/?search=John+11-17&amp;version=NIV">John 11-17</a> · What does Jesus promise his followers?</li>
+            <li><a href="https://www.biblegateway.com/passage/?search=John+18-21&amp;version=NIV">John 18-21</a> · What does Jesus accomplish?</li>
+          </ol>
         </div>
       </section>
 
       <section id="start-here" class="section">
         <div class="section-heading">
           <p class="eyebrow">Start Here</p>
-          <h2>If you only do one thing, do this.</h2>
+          <h2>How to study a Gospel passage</h2>
         </div>
         <div class="grid grid-4">
           <article class="card card-with-action">
@@ -286,35 +241,6 @@
         </div>
       </section>
 
-      <section id="first-seven-days" class="section first-path-section">
-        <div class="section-heading section-heading-wide">
-          <p class="eyebrow">The Way</p>
-          <h2>Your first 7 days with John.</h2>
-          <p>
-            A simple path for meeting Jesus in the Gospel of John. Read one portion, listen along,
-            answer one honest question, then keep going tomorrow.
-          </p>
-        </div>
-        <div class="path-summary" hidden>
-          <div>
-            <span class="path-summary-label">Progress</span>
-            <strong id="path-progress-count">0 of 7 days</strong>
-          </div>
-          <button class="button button-secondary" type="button" id="path-reset">Reset progress</button>
-        </div>
-        <div class="first-days-grid" id="first-days-grid">
-          <ol>
-            <li><a href="https://www.biblegateway.com/passage/?search=John+1&amp;version=NIV">John 1</a> · Who does John say Jesus is?</li>
-            <li><a href="https://www.biblegateway.com/passage/?search=John+2-3&amp;version=NIV">John 2-3</a> · What does Jesus say a person needs?</li>
-            <li><a href="https://www.biblegateway.com/passage/?search=John+4&amp;version=NIV">John 4</a> · Who does Jesus welcome?</li>
-            <li><a href="https://www.biblegateway.com/passage/?search=John+5-6&amp;version=NIV">John 5-6</a> · What are people looking for from Jesus?</li>
-            <li><a href="https://www.biblegateway.com/passage/?search=John+7-10&amp;version=NIV">John 7-10</a> · Why do people divide over Jesus?</li>
-            <li><a href="https://www.biblegateway.com/passage/?search=John+11-17&amp;version=NIV">John 11-17</a> · What does Jesus promise his followers?</li>
-            <li><a href="https://www.biblegateway.com/passage/?search=John+18-21&amp;version=NIV">John 18-21</a> · What does Jesus accomplish?</li>
-          </ol>
-        </div>
-      </section>
-
       <section id="after-week-one" class="section next-path-section">
         <div class="section-heading section-heading-wide">
           <p class="eyebrow">After Week One</p>
@@ -369,13 +295,82 @@
         </div>
       </section>
 
+      <section id="bible-in-a-year" class="section bible-year-section">
+        <div class="bible-year-layout">
+          <div class="section-heading section-heading-wide">
+            <p class="eyebrow">Daily Listening Path</p>
+          <h2>Start listening to Scripture.</h2>
+            <p>
+              The Bible in a Year with Fr. Mike Schmitz is a full 365-episode listening path through
+              the Catholic Bible, with Scripture readings, short commentary, and prayer. It gives
+              people something better to open when they would normally drift into social media.
+            </p>
+            <div class="hero-actions bible-year-actions">
+              <a
+                class="button button-primary"
+                href="https://www.youtube.com/watch?v=JFbGuKTjlmc&list=PL0QzUlsjD3k3UnRBLz_Y3DYQGv-mQAqy0"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Open YouTube playlist</a>
+              <a
+                class="button button-secondary"
+                href="https://app.ascensionpress.com/podcasts/bible?utm_source=ascension-shopify&utm_medium=website"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Listen on Ascension</a>
+              <a
+                class="button button-secondary"
+                href="https://stthecla.com/wp-content/uploads/2021/09/Bible-in-a-Year-Reading-Plan.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Open reading plan PDF</a>
+            </div>
+          </div>
+
+          <aside class="bible-year-media" aria-label="Bible in a Year YouTube playlist">
+            <iframe
+              src="https://www.youtube.com/embed/videoseries?list=PL0QzUlsjD3k3UnRBLz_Y3DYQGv-mQAqy0"
+              title="The Bible in a Year with Fr. Mike Schmitz playlist"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </aside>
+        </div>
+
+        <div class="grid grid-3 bible-year-cards">
+          <article class="card card-quiet">
+            <h3>Why it works</h3>
+            <p>
+              Each daily episode is short enough to replace a scrolling session, but substantial
+              enough to build a real whole-Bible habit over time.
+            </p>
+          </article>
+          <article class="card card-quiet">
+            <h3>Use it</h3>
+            <ol class="steps">
+              <li>Put the playlist or podcast where your social apps usually win.</li>
+              <li>Listen while walking, driving, cleaning, or winding down.</li>
+              <li>Keep a Bible nearby when a passage makes you want to slow down.</li>
+              <li>If you miss days, resume from the next episode instead of quitting.</li>
+            </ol>
+          </article>
+          <article class="card card-quiet">
+            <h3>Know this</h3>
+            <p>
+              This is a Catholic reading plan using the RSV Second Catholic Edition and includes the
+              deuterocanonical books, so it is especially useful for understanding Catholic Scripture practice.
+            </p>
+          </article>
+        </div>
+      </section>
+
       <section id="deeper-paths" class="section path-hub-section">
         <div class="section-heading section-heading-wide">
           <p class="eyebrow">Go Deeper</p>
-          <h2>Choose a focused room.</h2>
+          <h2>Study guides and reference</h2>
           <p>
-            The homepage now keeps the first journey clear. Use these dedicated pages when you are
-            ready for a deeper shelf, a full reference guide, or a longer mastery map.
+            Find a book, look up a name or place, or choose a practice to accompany your reading.
           </p>
         </div>
 
@@ -454,7 +449,7 @@
       <div id="guide-drawer-body"></div>
     </aside>
 
-    <script type="module" src="./page-home.js?v=20261208-3"></script>
-  <script type="module" src="./study-place.js?v=20261208-3"></script>
+    <script type="module" src="./page-home.js?v=20261208-4"></script>
+  <script type="module" src="./study-place.js?v=20261208-4"></script>
   </body>
 </html>
