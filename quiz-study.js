@@ -1,11 +1,33 @@
-import { referenceData } from './reference-data.js';
 import { asText, quizTrackForItem, slugify } from './reference-view.js';
 import { escapeHtml } from './render-utils.js';
 
-if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+async function loadTrackQuizzes(track) {
+  if (track === 'starter') {
+    const { starterQuizzes } = await import('./quizzes-starter-data.js');
+    return starterQuizzes;
+  }
+  if (track === 'intermediate') {
+    const { intermediateQuizzes } = await import('./quizzes-intermediate-data.js');
+    return intermediateQuizzes;
+  }
+  if (track === 'expert') {
+    const { expertQuizzes } = await import('./quizzes-expert-data.js');
+    return expertQuizzes;
+  }
+  const { referenceData } = await import('./reference-data.js');
+  return referenceData.quizzes;
+}
+
+async function initQuizStudy() {
   const params = new URLSearchParams(window.location.search);
   const requestedSlug = asText(params.get('quiz')).trim();
-  const quiz = referenceData.quizzes.find((item) => slugify(asText(item.title)) === requestedSlug) || null;
+  const requestedTrack = asText(params.get('track')).trim().toLowerCase();
+  const trackQuizzes = await loadTrackQuizzes(requestedTrack);
+  let quiz = trackQuizzes.find((item) => slugify(asText(item.title)) === requestedSlug) || null;
+  if (!quiz && requestedSlug && ['starter', 'intermediate', 'expert'].includes(requestedTrack)) {
+    const { referenceData } = await import('./reference-data.js');
+    quiz = referenceData.quizzes.find((item) => slugify(asText(item.title)) === requestedSlug) || null;
+  }
 
   function trackLabel(track) {
     return {
@@ -59,6 +81,12 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   if (quiz) {
     const title = asText(quiz.title, 'Study guide');
     const track = quizTrackForItem(quiz);
+    const sameTrackQuizzes = trackQuizzes.filter((item) => quizTrackForItem(item) === track);
+    const currentIndex = sameTrackQuizzes.findIndex((item) => slugify(asText(item.title)) === slugify(title));
+    const prevQuiz = currentIndex > 0 ? sameTrackQuizzes[currentIndex - 1] : null;
+    const nextQuiz = currentIndex >= 0 && currentIndex < sameTrackQuizzes.length - 1 ? sameTrackQuizzes[currentIndex + 1] : null;
+    const studyUrl = (item) =>
+      `./quiz-study.html?quiz=${encodeURIComponent(slugify(asText(item.title)))}&track=${encodeURIComponent(track)}`;
     const summary = asText(quiz.summary);
     const detail = asText(quiz.detail);
     const start = asText(quiz.start);
@@ -89,6 +117,9 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
         <div class="reference-card-head">
           <span class="pill">${escapeHtml(trackLabel(track))}</span>
           <span class="pill">${questions.length} questions</span>
+          ${questions.length > 1
+            ? `<button class="chip" type="button" id="quiz-study-toggle-all" aria-pressed="false">Reveal all answers</button>`
+            : ''}
         </div>
         <div>
           <h3>${escapeHtml(title)}</h3>
@@ -102,12 +133,33 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
         <div class="quiz-questions">
           ${questions.map(renderQuestion).join('')}
         </div>
+        ${(prevQuiz || nextQuiz)
+          ? `
+            <nav class="quiz-study-pager" aria-label="Study guide navigation">
+              ${prevQuiz ? `<a class="button button-secondary" href="${escapeHtml(studyUrl(prevQuiz))}">Previous: ${escapeHtml(asText(prevQuiz.title))}</a>` : '<span></span>'}
+              ${nextQuiz ? `<a class="button button-primary" href="${escapeHtml(studyUrl(nextQuiz))}">Next: ${escapeHtml(asText(nextQuiz.title))}</a>` : ''}
+            </nav>
+          `
+          : ''}
         <div class="resource-meta">
           <span class="pill">${escapeHtml(trackLabel(track))}</span>
           <span class="pill">Study first</span>
         </div>
       </article>
     `;
+
+    const toggleAll = document.getElementById('quiz-study-toggle-all');
+    if (toggleAll) {
+      toggleAll.addEventListener('click', () => {
+        const details = [...document.querySelectorAll('#quiz-study-content details.quiz-question')];
+        const shouldOpen = toggleAll.getAttribute('aria-pressed') !== 'true';
+        details.forEach((item) => {
+          item.open = shouldOpen;
+        });
+        toggleAll.setAttribute('aria-pressed', String(shouldOpen));
+        toggleAll.textContent = shouldOpen ? 'Hide all answers' : 'Reveal all answers';
+      });
+    }
   } else {
     document.getElementById('quiz-study-title').textContent = 'Quiz not found';
     document.getElementById('quiz-study-lede').textContent = 'Pick a quiz from the hub or a track page and open its study guide first.';
@@ -117,4 +169,8 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     document.getElementById('quiz-study-panel').innerHTML = renderNotFound();
     document.getElementById('quiz-study-content').innerHTML = renderNotFound();
   }
+}
+
+if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+  initQuizStudy();
 }

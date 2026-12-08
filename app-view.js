@@ -82,10 +82,21 @@ export function renderStarterResources(items) {
   `;
 }
 
-export function renderResourceFilters() {
+export function renderResourceFilters(items = []) {
+  const counts = new Map();
+  items.forEach((item) => {
+    const category = item.category || "general";
+    counts.set(category, (counts.get(category) || 0) + 1);
+  });
+  const total = items.length;
+  const countTag = (n) => (total ? ` <span class="chip-count">${n}</span>` : "");
+
   return `
-    <button class="chip is-active" data-filter="all" aria-pressed="true">All</button>
-    ${resourceGroups.map(({ key, label }) => `<button class="chip" data-filter="${escapeHtml(key)}" aria-pressed="false">${escapeHtml(label)}</button>`).join("")}
+    <button class="chip is-active" data-filter="all" aria-pressed="true">All${countTag(total)}</button>
+    ${resourceGroups
+      .filter(({ key }) => !total || counts.has(key))
+      .map(({ key, label }) => `<button class="chip" data-filter="${escapeHtml(key)}" aria-pressed="false">${escapeHtml(label)}${countTag(counts.get(key) || 0)}</button>`)
+      .join("")}
   `;
 }
 
@@ -108,10 +119,13 @@ export function poetryCard(item) {
   `;
 }
 
-export function firstDayCard(item, completedDays) {
+export function firstDayCard(item, completedDays, nextDay = null) {
   const id = `first-day-${item.day}`;
-  const checked = completedDays.has(String(item.day)) ? "checked" : "";
+  const isComplete = completedDays.has(String(item.day));
+  const checked = isComplete ? "checked" : "";
+  const isNext = !isComplete && String(item.day) === String(nextDay);
   const noteMarkup = item.note ? `<p class="path-note">${escapeHtml(item.note)}</p>` : "";
+  const nextBadge = isNext ? `<span class="track-pill">Next up</span>` : "";
   const drawerMarkup = item.drawerTopic ? `
     <button
       class="icon-button path-lightbulb"
@@ -126,9 +140,12 @@ export function firstDayCard(item, completedDays) {
   ` : "";
 
   return `
-    <article class="card path-card ${checked ? "is-complete" : ""}" data-path-day="${item.day}">
+    <article id="path-day-${item.day}" class="card path-card ${checked ? "is-complete" : ""} ${isNext ? "is-next" : ""}" data-path-day="${item.day}">
       <div class="path-card-head">
-        <span class="badge">${item.day}</span>
+        <div class="path-card-badge-group">
+          <span class="badge">${item.day}</span>
+          ${nextBadge}
+        </div>
         <div class="path-card-actions">
           ${drawerMarkup}
           <label class="path-check" for="${id}">

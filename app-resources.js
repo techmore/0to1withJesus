@@ -36,6 +36,14 @@ function setupResourceFilters() {
 
   search?.addEventListener("input", apply);
 
+  search?.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && search.value) {
+      event.preventDefault();
+      search.value = "";
+      apply();
+    }
+  });
+
   clear.addEventListener("click", () => {
     search.value = "";
     chips.find(chip => chip.dataset.filter === "all").click();
@@ -53,6 +61,27 @@ function setupResourceFilters() {
       apply();
     });
   });
+
+  const params = new URLSearchParams(window.location.search);
+  const initialQuery = params.get("q");
+  const initialFilter = params.get("filter");
+  if (initialQuery && search) {
+    search.value = initialQuery;
+  }
+  if (initialFilter) {
+    const match = chips.find((chip) => chip.dataset.filter === initialFilter);
+    if (match) {
+      activeFilter = initialFilter;
+      chips.forEach((button) => {
+        const isActive = button === match;
+        button.classList.toggle("is-active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+  }
+  if (initialQuery || initialFilter) {
+    apply();
+  }
 }
 
 export function setupResources() {
@@ -63,7 +92,7 @@ export function setupResources() {
 
   const resourceChips = document.querySelector(".resource-toolbar .chips");
   if (resourceChips) {
-    resourceChips.innerHTML = renderResourceFilters();
+    resourceChips.innerHTML = renderResourceFilters(resources);
   }
 
   setupResourceFilters();

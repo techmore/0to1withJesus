@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Page not found on Jesus Guide. Return to the home page, reference browser, study roadmap, or quizzes." />
+    <meta name="theme-color" content="#1f2117" />
+    <title>Page Not Found | Jesus Guide</title>
+    <link rel="icon" href="/0to1withJesus/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #c4c9b0;
+        --surface: #f7f8f4;
+        --text: #292524;
+        --muted: #57534e;
+        --line: rgba(110, 117, 75, 0.38);
+        --brand: #575d3d;
+        --ink: #1f2117;
+        --ink-text: #f7f8f4;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #15170f;
+          --surface: #262a1e;
+          --text: #f5f5f4;
+          --muted: #d6d3d1;
+          --line: rgba(196, 201, 176, 0.28);
+          --brand: #c4c9b0;
+          --ink: #0e0f0a;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+      main {
+        max-width: 40rem;
+        width: 100%;
+        padding: clamp(1.5rem, 4vw, 2.5rem);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      .eyebrow {
+        margin: 0 0 0.4rem;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--brand);
+      }
+      h1 {
+        margin: 0 0 0.75rem;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.8rem, 4vw, 2.4rem);
+        line-height: 1.15;
+      }
+      p { margin: 0 0 1.25rem; color: var(--muted); }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+      }
+      a {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.6rem 1rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        border: 1px solid var(--line);
+        color: inherit;
+      }
+      a.primary {
+        background: var(--ink);
+        color: var(--ink-text);
+        border-color: var(--ink);
+      }
+      a:focus-visible {
+        outline: 3px solid var(--brand);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">404 · Not found</p>
+      <h1>That study page isn’t at this address.</h1>
+      <p>
+        The link may have moved or been mistyped. Jump back to the main guide, open the reference
+        browser, or pick up where you left off on the study roadmap.
+      </p>
+      <div class="actions">
+        <a class="primary" data-site-href="index.html" href="/0to1withJesus/index.html">Home</a>
+        <a data-site-href="roadmap.html" href="/0to1withJesus/roadmap.html">Study roadmap</a>
+        <a data-site-href="reference.html" href="/0to1withJesus/reference.html">Reference</a>
+        <a data-site-href="resources.html" href="/0to1withJesus/resources.html">Resources</a>
+        <a data-site-href="quizzes.html" href="/0to1withJesus/quizzes.html">Quizzes</a>
+      </div>
+    </main>
+    <script>
+      if (!window.location.pathname.startsWith("/0to1withJesus/")) {
+        document.querySelectorAll("[data-site-href]").forEach(function (link) {
+          link.setAttribute("href", "./" + link.getAttribute("data-site-href"));
+        });
+      }
+    </script>
+  </body>
+</html>

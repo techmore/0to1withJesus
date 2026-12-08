@@ -9,15 +9,28 @@
     />
     <meta name="theme-color" content="#1f2117" />
     <title>Mastery Roadmap | Jesus Guide</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://techmore.github.io/0to1withJesus/roadmap.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Jesus Guide" />
+    <meta property="og:title" content="Mastery Roadmap | Jesus Guide" />
+    <meta property="og:description" content="A four-year mastery roadmap for learning Jesus, the Bible, historical context, and Christian practice." />
+    <meta property="og:url" content="https://techmore.github.io/0to1withJesus/roadmap.html" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,400..900;1,14..32,400..900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="https://unpkg.com/@xyflow/react@12.10.1/dist/style.css" />
-    <link rel="stylesheet" href="./styles.css?v=20261208-6" />
-    <script defer src="./topbar.js?v=20261208-6"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@xyflow/react@12.10.1/dist/style.css"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript><link rel="stylesheet" href="https://unpkg.com/@xyflow/react@12.10.1/dist/style.css" /></noscript>
+    <link rel="stylesheet" href="./styles.css?v=20261208-8" />
+    <script defer src="./topbar.js?v=20261208-8"></script>
   </head>
   <body>
     <a class="skip-link" href="#top">Skip to content</a>
@@ -58,8 +71,8 @@
         <p>Read the assignment for each track, then open its first unfinished lesson. Progress is saved in this browser.</p>
         <p data-resume hidden><a></a></p>
         <nav class="hero-actions" aria-label="Roadmap sections">
-          <a href="#yearly-syllabus">Four-year syllabus</a>
-          <a href="#flow">Study topics</a>
+          <a class="button button-secondary" href="#yearly-syllabus">Four-year syllabus</a>
+          <a class="button button-secondary" href="#flow">Study topics</a>
         </nav>
       </header>
 
@@ -242,7 +255,9 @@
             complete to unlock the next layer. Progress is stored locally in your browser.
           </p>
         </div>
-        <div id="roadmap-app"></div>
+        <div id="roadmap-app">
+          <p class="roadmap-loading">Loading interactive study map… Use the four-year syllabus above if external scripts are blocked.</p>
+        </div>
       </section>
 
       <section id="progress-guide" class="roadmap-section">
@@ -361,7 +376,7 @@
       <p><a href="https://techmore.github.io/">Part of Techmore</a></p>
     </footer>
 
-    <script defer src="./study-place.js?v=20261208-6"></script>
+    <script defer src="./study-place.js?v=20261208-8"></script>
     <script type="importmap">
       {
         "imports": {
@@ -374,6 +389,6 @@
         }
       }
     </script>
-    <script type="module" src="./roadmap.js?v=20261208-6"></script>
+    <script type="module" src="./roadmap.js?v=20261208-8"></script>
   </body>
 </html>

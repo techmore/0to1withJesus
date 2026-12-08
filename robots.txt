@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://techmore.github.io/0to1withJesus/sitemap.xml

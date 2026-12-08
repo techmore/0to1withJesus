@@ -9,14 +9,21 @@
     />
     <meta name="theme-color" content="#1f2117" />
     <title>Latin through John | Jesus Guide</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://techmore.github.io/0to1withJesus/latin.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Jesus Guide" />
+    <meta property="og:title" content="Latin through John | Jesus Guide" />
+    <meta property="og:description" content="A self-paced introduction to the Latin Vulgate with university readings, translation exercises and worked answers." />
+    <meta property="og:url" content="https://techmore.github.io/0to1withJesus/latin.html" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,400..900;1,14..32,400..900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261208-6" />
-    <script defer src="./topbar.js?v=20261208-6"></script>
+    <link rel="stylesheet" href="./styles.css?v=20261208-8" />
+    <script defer src="./topbar.js?v=20261208-8"></script>
   </head>
   <body>
     <a class="skip-link" href="#top">Skip to content</a>
@@ -51,14 +58,18 @@
       </nav>
     </header>
 
-    <main class="roadmap-shell latin-course" id="top" data-course="latin">
+    <main class="roadmap-shell latin-course" id="top" tabindex="-1" data-course="latin">
       <section class="roadmap-section">
         <p><a href="./roadmap.html#yearly-syllabus">Study roadmap</a> / Optional languages</p>
         <h1>Latin through John</h1>
         <p>Learn to find the verb, follow who is doing what, and translate short Gospel passages from the Clementine Vulgate. Start here even if you have never studied Latin.</p>
-        <nav class="hero-actions" aria-label="Course sections"><a href="#readings">Reading list</a> · <a href="#latin-1">First lesson</a> · <a href="#latin-12">Final assessment</a></nav>
+        <nav class="hero-actions" aria-label="Course sections">
+          <a class="button button-secondary" href="#readings">Reading list</a>
+          <a class="button button-secondary" href="#latin-1">First lesson</a>
+          <a class="button button-secondary" href="#latin-12">Final assessment</a>
+        </nav>
         <strong data-year-progress="latin" aria-live="polite"></strong>
-        <p data-resume hidden><a></a></p>
+        <p data-resume hidden><a class="button button-primary"></a></p>
         <p data-progress-note>Bookmark any lesson to return to it.</p>
       </section>
       <section class="card list-card" id="readings">
@@ -172,7 +183,10 @@
 </ol>
       </section>
     </main>
-    <footer class="footer"><a href="./roadmap.html#yearly-syllabus">All study years</a></footer>
-    <script type="module" src="./study-place.js?v=20261208-6"></script>
+    <footer class="footer">
+      <p><a href="./roadmap.html#yearly-syllabus">All study years</a> · <a href="./resources.html#latin">Latin resources</a></p>
+      <p><a href="https://techmore.github.io/">Part of Techmore</a></p>
+    </footer>
+    <script type="module" src="./study-place.js?v=20261208-8"></script>
   </body>
 </html>

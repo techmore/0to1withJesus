@@ -11,14 +11,22 @@
 
   // Mark the link that points at the current page so the active pill matches
   // the page you are on. Anchor-only links (same page, #section) are skipped
-  // because several of them can live on one page.
-  var here = window.location.pathname.replace(/index\.html$/, "");
+  // because several of them can live on one page. Normalize .html so GitHub
+  // Pages extensionless routes match too.
+  function normalizePath(path) {
+    return path.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+  }
+  var here = normalizePath(window.location.pathname);
+  var isQuizSubpage = /\/quizzes\/|\/quiz-study(?:\.html)?$/.test(window.location.pathname);
   navs.forEach(function (nav) {
     Array.prototype.forEach.call(nav.querySelectorAll("a[href]"), function (link) {
       if (link.hasAttribute("aria-current")) return;
       var url = new URL(link.getAttribute("href"), window.location.href);
       if (url.hash) return;
-      if (url.pathname.replace(/index\.html$/, "") === here) link.setAttribute("aria-current", "page");
+      var target = normalizePath(url.pathname);
+      if (target === here || (isQuizSubpage && /\/quizzes$/.test(target))) {
+        link.setAttribute("aria-current", "page");
+      }
     });
   });
 

@@ -85,7 +85,7 @@ function nodeState(node, completedSet) {
 }
 
 function getUnlockedChildren(nodeId) {
-  return roadmap.filter((item) => item.prerequisites.includes(nodeId)).map((item) => item.title);
+  return roadmap.filter((item) => item.prerequisites.includes(nodeId));
 }
 
 function RoadmapNode({ data }) {
@@ -113,9 +113,24 @@ function RoadmapNode({ data }) {
   `;
 }
 
+function usePrefersDark() {
+  const query = typeof window !== "undefined" && window.matchMedia
+    ? window.matchMedia("(prefers-color-scheme: dark)")
+    : null;
+  const [dark, setDark] = useState(() => Boolean(query?.matches));
+  useEffect(() => {
+    if (!query) return undefined;
+    const onChange = (event) => setDark(event.matches);
+    query.addEventListener?.("change", onChange);
+    return () => query.removeEventListener?.("change", onChange);
+  }, [query]);
+  return dark;
+}
+
 function RoadmapApp() {
   const [completed, setCompleted] = useState(loadCompleted);
   const [selectedId, setSelectedId] = useState(initialSelected);
+  const prefersDark = usePrefersDark();
 
   useEffect(() => {
     saveCompleted(completed);
@@ -163,13 +178,15 @@ function RoadmapApp() {
             animated: targetUnlocked && !completedSet.has(item.id),
             markerEnd: { type: MarkerType.ArrowClosed },
             style: {
-              stroke: active ? "#6e754b" : "rgba(31, 33, 23, 0.16)",
+              stroke: active
+                ? (prefersDark ? "#a7ae8b" : "#6e754b")
+                : (prefersDark ? "rgba(196, 201, 176, 0.22)" : "rgba(31, 33, 23, 0.16)"),
               strokeWidth: active ? 2.4 : 1.3,
             },
           };
         }),
       ),
-    [completedSet],
+    [completedSet, prefersDark],
   );
 
   const total = roadmap.length;
@@ -196,7 +213,7 @@ function RoadmapApp() {
     React.createElement(Background, {
       gap: 20,
       size: 1.2,
-      color: "rgba(31, 33, 23, 0.08)",
+      color: prefersDark ? "rgba(196, 201, 176, 0.12)" : "rgba(31, 33, 23, 0.08)",
     }),
     React.createElement(MiniMap, {
       pannable: true,
@@ -283,19 +300,25 @@ function RoadmapApp() {
           <div className="roadmap-detail-block">
             <h4>Prerequisites</h4>
             <div className="roadmap-chip-row">
-              ${(selected.prerequisites.length ? selected.prerequisites : ["None"]).map((id) => {
-                const label = nodeIndex[id] ? nodeIndex[id].title : id;
-                return html`<span className="pill">${label}</span>`;
-              })}
+              ${selected.prerequisites.length
+                ? selected.prerequisites.map((id) => {
+                    const node = nodeIndex[id];
+                    return node
+                      ? html`<button key=${id} type="button" className="pill pill-button" onClick=${() => setSelectedId(id)}>${node.title}</button>`
+                      : html`<span key=${id} className="pill">${id}</span>`;
+                  })
+                : html`<span className="pill">None</span>`}
             </div>
           </div>
 
           <div className="roadmap-detail-block">
             <h4>What this unlocks</h4>
             <div className="roadmap-chip-row">
-              ${(selectedChildren.length ? selectedChildren : ["No further nodes"]).map(
-                (label) => html`<span className="pill">${label}</span>`,
-              )}
+              ${selectedChildren.length
+                ? selectedChildren.map(
+                    (child) => html`<button key=${child.id} type="button" className="pill pill-button" onClick=${() => setSelectedId(child.id)}>${child.title}</button>`,
+                  )
+                : html`<span className="pill">No further nodes</span>`}
             </div>
           </div>
 

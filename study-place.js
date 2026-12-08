@@ -16,6 +16,27 @@ function setupStudyPlace() {
   const readingPreview = document.querySelector("[data-next-reading]");
   const nextLink = readingPreview ? document.createElement("a") : null;
   if (nextLink) nextLink.className = "next-lesson-link";
+  const yearOverviewProgress = course
+    ? (() => {
+        const label = document.querySelector("[data-year-progress]");
+        if (!label) return null;
+        const meter = document.createElement("progress");
+        meter.className = "year-progress";
+        label.insertAdjacentElement("afterend", meter);
+        return meter;
+      })()
+    : null;
+  const resetCourseButton = course && resume
+    ? (() => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "button button-secondary year-reset-button";
+        btn.textContent = "Reset course progress";
+        btn.hidden = true;
+        resume.append(" ", btn);
+        return btn;
+      })()
+    : null;
   const resumeKey = latin ? "latest:latin" : "latest";
   const memory = new Map();
   let temporary = false;
@@ -136,10 +157,25 @@ function setupStudyPlace() {
     }
     resume.hidden = false;
     if (course) {
-      for (const [id, { input }] of controls) input.checked = read("done:" + course + ":" + id) === "1";
+      for (const [id, { input, item }] of controls) {
+        const done = read("done:" + course + ":" + id) === "1";
+        input.checked = done;
+        item.classList.toggle("is-complete", done);
+      }
+      if (yearOverviewProgress) {
+        const courseState = progress(course);
+        yearOverviewProgress.max = courseState.total;
+        yearOverviewProgress.value = courseState.count;
+        yearOverviewProgress.hidden = temporary;
+        if (resetCourseButton) {
+          resetCourseButton.hidden = courseState.count === 0;
+        }
+      }
       const note = document.querySelector("[data-progress-note]");
-      note.textContent = temporary ? "This browser cannot save progress. Checks last only on this page."
-        : "Check off each lesson as you finish. Your progress is saved in this browser.";
+      if (note) {
+        note.textContent = temporary ? "This browser cannot save progress. Checks last only on this page."
+          : "Check off each lesson as you finish. Your progress is saved in this browser.";
+      }
     }
   }
 
@@ -169,7 +205,7 @@ function setupStudyPlace() {
     label.className = "lesson-completion";
     label.append(input, " Mark complete");
     item.append(label);
-    controls.set(item.id, { input, title, reading: item.querySelector(".lesson-reading") });
+    controls.set(item.id, { input, item, title, reading: item.querySelector(".lesson-reading") });
     input.addEventListener("change", () => {
       write("done:" + course + ":" + item.id, input.checked ? "1" : null);
       write(resumeKey, course);
@@ -177,6 +213,17 @@ function setupStudyPlace() {
         nextLink.remove();
         if (input.checked) item.append(nextLink);
       }
+      showProgress();
+    });
+  }
+
+  if (resetCourseButton) {
+    resetCourseButton.addEventListener("click", () => {
+      for (const id of controls.keys()) {
+        write("done:" + course + ":" + id, null);
+      }
+      if (read(resumeKey) === course) write(resumeKey, null);
+      if (nextLink) nextLink.remove();
       showProgress();
     });
   }

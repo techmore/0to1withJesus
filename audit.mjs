@@ -95,7 +95,7 @@ function resolvePath(fromFile, href) {
     ...Object.entries(html),
     ...(await Promise.all(jsFiles.map(async (j) => [j, await read(j)]))),
   ]) {
-    for (const m of src.matchAll(/(?:from\s+['"]|src=['"]|import\s+['"])([^'"]+\.js)/g)) {
+    for (const m of src.matchAll(/(?:from\s+['"]|src=['"]|import\s*\(?\s*['"])([^'"]+\.js)/g)) {
       const base = m[1].split('/').pop();
       referenced.add(base);
     }

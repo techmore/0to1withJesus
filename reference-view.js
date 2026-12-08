@@ -28,9 +28,14 @@ function quizStudyLinkLabel(track) {
   return track === "starter" ? "Start with map" : "Study guide";
 }
 
+const searchTextCache = new WeakMap();
+
 function searchable(item) {
+  if (item && typeof item === "object" && searchTextCache.has(item)) {
+    return searchTextCache.get(item);
+  }
   const questions = quizQuestions(item);
-  return [
+  const text = [
     asText(item.title),
     asText(item.kicker),
     asText(item.summary),
@@ -41,6 +46,10 @@ function searchable(item) {
   ]
     .join(" ")
     .toLowerCase();
+  if (item && typeof item === "object") {
+    searchTextCache.set(item, text);
+  }
+  return text;
 }
 
 export function referenceCard(item, options = {}) {
@@ -115,7 +124,7 @@ export function referenceCard(item, options = {}) {
   `;
 }
 
-function quizQuestionBank(items) {
+export function quizQuestionBank(items) {
   return items.flatMap((item) =>
     quizQuestions(item)
       .map((question) => ({
@@ -129,11 +138,11 @@ function quizQuestionBank(items) {
 }
 
 function quizItemsForTrack(items, state) {
-  const activeTrack = state.quizTrackFilter || "all";
+  const activeTrack = state.fixedQuizTrack || state.quizTrackFilter || "all";
   return items.filter((item) => quizTrackForItem(item) === activeTrack);
 }
 
-function shuffleItems(items) {
+export function shuffleItems(items) {
   return [...items]
     .map((item) => ({ item, sort: Math.random() }))
     .sort((a, b) => a.sort - b.sort)
@@ -144,7 +153,7 @@ function findQuiz(items, pattern) {
   return items.find((item) => pattern.test(asText(item.title)));
 }
 
-function quizTrackLabel(track) {
+export function quizTrackLabel(track) {
   return {
     all: "Quiz curriculum",
     starter: "Starter",
@@ -481,7 +490,7 @@ function expertLevelForItem(item) {
   return "Mixed review";
 }
 
-function groupedQuizTocCards(trackItems, activeTrack) {
+function groupedQuizTocCards(trackItems, activeTrack, state = {}) {
   const levelMap = {
     starter: {
       labels: [
@@ -521,11 +530,30 @@ function groupedQuizTocCards(trackItems, activeTrack) {
   const grouping = levelMap[activeTrack];
   if (!grouping) return `<div class="quiz-toc-grid">${trackItems.map(quizSectionCard).join("")}</div>`;
 
-  return grouping.labels
+  const collapsePhases = grouping.labels.length > 4 && !asText(state.query).trim();
+  const visibleGroups = grouping.labels
     .map((label) => {
       const levelItems = trackItems.filter((item) => grouping.itemLevel(item) === label);
-      if (!levelItems.length) return "";
+      return { label, levelItems };
+    })
+    .filter(({ levelItems }) => levelItems.length > 0);
+
+  return visibleGroups
+    .map(({ label, levelItems }, index) => {
       const questionCount = levelItems.reduce((sum, item) => sum + quizQuestions(item).length, 0);
+      if (collapsePhases) {
+        return `
+          <details class="quiz-phase quiz-phase-details" ${index === 0 ? "open" : ""}>
+            <summary>
+              <span>${escapeHtml(label)}</span>
+              <small>${levelItems.length} sets / ${questionCount} questions</small>
+            </summary>
+            <div class="quiz-toc-grid">
+              ${levelItems.map(quizSectionCard).join("")}
+            </div>
+          </details>
+        `;
+      }
       return `
         <section class="quiz-phase">
           <h5>${escapeHtml(label)} <span>${levelItems.length} sets / ${questionCount} questions</span></h5>
@@ -625,7 +653,7 @@ function renderQuizToc(items, state = {}) {
         </div>
         <div class="quiz-track-groups">
           <section class="quiz-toc-group is-active" data-quiz-track="${escapeHtml(activeTrack)}">
-            ${groupedQuizTocCards(trackItems, activeTrack)}
+            ${groupedQuizTocCards(trackItems, activeTrack, state)}
           </section>
         </div>
       </section>
@@ -638,9 +666,9 @@ function renderQuizToc(items, state = {}) {
         <div>
           <p class="eyebrow">Quiz curriculum</p>
           <h3>${escapeHtml(quizTrackLabel(activeTrack))} quizzes</h3>
-          <p>${fixedTrack ? "Search this level and study the matching cards below." : "Search within this page’s quiz set."}</p>
+          <p>${fixedTrack ? "Jump to a section below, search for a topic, or open random practice." : "Search within this page’s quiz set."}</p>
         </div>
-        ${fixedTrack ? "" : `<a class="link" href="./quizzes.md">Quiz planning notes</a>`}
+        ${fixedTrack ? `<a class="button button-secondary" href="#quiz-practice">Jump to random practice</a>` : `<a class="link" href="./quizzes.md">Quiz planning notes</a>`}
       </div>
       ${fixedTrack ? nextQuizCue(activeTrack, items) : ""}
       <div class="quiz-toc" data-quiz-track-view>${tocSections || "<p>No quiz sets match this search yet.</p>"}</div>
@@ -667,18 +695,51 @@ function renderQuizGenerator(items, state) {
   const modeCopy = searchActive
     ? `Study the ${activeTrackLabel.toLowerCase()} quiz set, then use the next page when this one is solid.`
     : `Learn inside the ${activeTrackLabel.toLowerCase()} quiz set, then use the next page when this one is solid.`;
+  const gotItCount = randomQuiz.filter((q) => q.status === "got-it").length;
+  const reviewCount = randomQuiz.filter((q) => q.status === "review").length;
+  const reviewedCount = gotItCount + reviewCount;
+  const practiceAllOpen = Boolean(state.practiceAllOpen);
   const practiceMarkup = randomQuiz.length
     ? `
+      <div class="quiz-practice-bar">
+        <p class="quiz-practice-status" aria-live="polite">
+          Reviewed ${reviewedCount} of ${chosenCount} · ${gotItCount} confident · ${reviewCount} to review
+        </p>
+        <div class="quiz-practice-bar-actions">
+          <button class="chip" type="button" data-toggle-practice-answers>
+            ${practiceAllOpen ? "Hide all answers" : "Reveal all answers"}
+          </button>
+          ${reviewCount
+            ? `<button class="chip is-active" type="button" data-retry-missed>Practice missed (${reviewCount})</button>`
+            : ""}
+        </div>
+      </div>
       <div class="quiz-random-list">
         ${randomQuiz
           .map(
             (question, index) => `
-              <details class="quiz-question">
+              <details class="quiz-question ${question.status ? `is-${question.status}` : ""}" ${practiceAllOpen ? "open" : ""}>
                 <summary>
                   <span>${escapeHtml(question.source)} · ${escapeHtml(question.scope)} · ${index + 1}</span>
                   <strong>${escapeHtml(quizQuestionPrompt(question))}</strong>
                 </summary>
                 <p>${escapeHtml(quizQuestionAnswer(question))}</p>
+                <div class="quiz-self-check">
+                  <button
+                    class="chip ${question.status === "got-it" ? "is-active" : ""}"
+                    type="button"
+                    aria-pressed="${question.status === "got-it" ? "true" : "false"}"
+                    data-mark-question="${index}"
+                    data-mark-status="got-it"
+                  >Got it</button>
+                  <button
+                    class="chip ${question.status === "review" ? "is-active" : ""}"
+                    type="button"
+                    aria-pressed="${question.status === "review" ? "true" : "false"}"
+                    data-mark-question="${index}"
+                    data-mark-status="review"
+                  >Review again</button>
+                </div>
               </details>
             `,
           )
@@ -692,7 +753,7 @@ function renderQuizGenerator(items, state) {
     `;
 
   return `
-    <section class="quiz-generator" data-quiz-track="${escapeHtml(activeTrack)}">
+    <section id="quiz-practice" class="quiz-generator" data-quiz-track="${escapeHtml(activeTrack)}">
       <div class="quiz-generator-controls">
         <div>
           <p class="eyebrow">Random practice</p>
@@ -735,12 +796,33 @@ function renderQuizCard(item, options = {}) {
 }
 
 export function renderQuizView(items, state) {
-  const practiceItems = quizItemsForTrack(uniqueQuizItems(items), state);
+  const uniqueItems = uniqueQuizItems(items);
+  const practiceItems = quizItemsForTrack(uniqueItems, state);
+  const searchActive = Boolean(asText(state.query).trim());
+  const limit = state.showAllQuizzes || searchActive ? practiceItems.length : (state.quizPageLimit || 24);
+  const visibleCards = practiceItems.slice(0, limit);
+  const remaining = practiceItems.length - visibleCards.length;
+  const paginationMarkup = remaining > 0
+    ? `
+      <div class="quiz-pagination card">
+        <p>Showing ${visibleCards.length} of ${practiceItems.length} quiz sets. Use the section links above or search to jump straight to any book.</p>
+        <div class="quiz-pagination-actions">
+          <button class="button button-primary" type="button" data-show-more-quizzes>
+            Show ${Math.min(24, remaining)} more
+          </button>
+          <button class="button button-secondary" type="button" data-show-all-quizzes>
+            Show all ${practiceItems.length}
+          </button>
+        </div>
+      </div>
+    `
+    : "";
+
   return `
-    ${renderQuizToc(uniqueQuizItems(items), state)}
-    ${renderQuizGenerator(uniqueQuizItems(items), state)}
-    ${practiceItems.length
-      ? practiceItems.map((item) => renderQuizCard(item, { quizGuidePathPrefix: asText(state.quizGuidePathPrefix, "") })).join("")
+    ${renderQuizToc(uniqueItems, state)}
+    ${renderQuizGenerator(uniqueItems, state)}
+    ${visibleCards.length
+      ? `${visibleCards.map((item) => renderQuizCard(item, { quizGuidePathPrefix: asText(state.quizGuidePathPrefix, "") })).join("")}${paginationMarkup}`
       : trackEmptyState(state)}
   `;
 }

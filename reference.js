@@ -1,4 +1,3 @@
-import { referenceData } from './reference-data.js';
 import { escapeHtml } from './render-utils.js';
 import {
   hashForTab as sharedHashForTab,
@@ -7,7 +6,34 @@ import {
   asText,
   renderQuizView,
   quizTrackForItem as sharedQuizTrackForItem,
+  quizQuestionBank,
+  shuffleItems,
+  quizTrackLabel,
 } from './reference-view.js';
+
+let referenceData = {};
+
+async function loadReferenceData() {
+  const fixedTrack = document.body.dataset.quizTrack || "";
+  if (fixedTrack === "starter") {
+    const { starterQuizzes } = await import("./quizzes-starter-data.js");
+    return { quizzes: starterQuizzes };
+  }
+  if (fixedTrack === "intermediate") {
+    const { intermediateQuizzes } = await import("./quizzes-intermediate-data.js");
+    return { quizzes: intermediateQuizzes };
+  }
+  if (fixedTrack === "expert") {
+    const { expertQuizzes } = await import("./quizzes-expert-data.js");
+    return { quizzes: expertQuizzes };
+  }
+  if (document.body.dataset.page === "quizzes") {
+    const mod = await import("./reference-data.js");
+    return mod.referenceData;
+  }
+  const { referenceCoreData } = await import("./reference-core-data.js");
+  return referenceCoreData;
+}
 
 
 const tabLabels = {
@@ -49,6 +75,9 @@ const state = {
   quizSize: "25",
   quizTrackFilter: "all",
   randomQuiz: [],
+  quizPageLimit: 24,
+  showAllQuizzes: false,
+  practiceAllOpen: false,
 };
 
 let lastRenderedQuizTrackFilter = null;
@@ -154,6 +183,18 @@ function updateReferenceHash(tabName) {
   }
 }
 
+function syncReferenceNavCurrent() {
+  if (document.body.dataset.page === "quizzes") return;
+  const activeHash = `#${hashForTab(state.tab)}`;
+  document.querySelectorAll(".topnav-reference a[href]").forEach((link) => {
+    const href = link.getAttribute("href") || "";
+    if (!href.includes("#")) return;
+    const linkHash = `#${href.split("#")[1]}`;
+    if (linkHash === activeHash) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+}
+
 function renderReferenceTabs() {
   const buttons = [...document.querySelectorAll("[data-reference-tab]")];
   const queryActive = Boolean(state.query.trim());
@@ -177,6 +218,28 @@ function renderReferenceTabs() {
   });
 }
 
+function otherTabMatchesMarkup() {
+  const query = state.query.trim();
+  if (!query || state.tab === "quizzes") return "";
+  const tabs = ["reference", "books", "people", "locations", "timeline", "versions", "traditions"];
+  const suggestions = tabs
+    .filter((tab) => tab !== state.tab && referenceData[tab])
+    .map((tab) => ({ tab, label: tabLabels[tab] || tab, count: itemsForTab(tab).length }))
+    .filter((entry) => entry.count > 0);
+  if (!suggestions.length) return "";
+  return `
+    <div class="quiz-empty-actions">
+      <span class="reference-other-label">Matches in other sections:</span>
+      ${suggestions
+        .map(
+          (entry) =>
+            `<button class="chip" type="button" data-switch-tab="${escapeHtml(entry.tab)}">${escapeHtml(entry.label)} (${entry.count})</button>`,
+        )
+        .join("")}
+    </div>
+  `;
+}
+
 function renderReference() {
   const grid = document.getElementById("reference-grid");
   const summary = document.getElementById("reference-summary");
@@ -198,6 +261,7 @@ function renderReference() {
     clearButton.hidden = !state.query.trim();
   }
   renderReferenceTabs();
+  syncReferenceNavCurrent();
   summary.innerHTML = isPrayerPage && state.tab === "prayer"
     ? `
       <span>Prayer guide</span>
@@ -207,6 +271,14 @@ function renderReference() {
       <span>${escapeHtml(label)}</span>
       <strong>${visibleItems.length} ${visibleItems.length === 1 ? "entry" : "entries"}</strong>
     `;
+
+  const jumpTopMarkup = state.tab !== "quizzes" && items.length > 12
+    ? `
+      <div class="reference-jump-top">
+        <a class="button button-secondary" href="#reference-browser">Back to search</a>
+      </div>
+    `
+    : "";
 
   grid.innerHTML = items.length
     ? isPrayerPage && state.tab === "prayer"
@@ -218,11 +290,12 @@ function renderReference() {
       `
       : state.tab === "quizzes"
       ? renderQuizView(items, { ...state, fixedQuizTrack: document.body.dataset.quizTrack || "", quizGuidePathPrefix: document.body.dataset.page === "quizzes" ? "../" : "./" })
-      : items.map(referenceCard).join("")
+      : `${items.map(referenceCard).join("")}${jumpTopMarkup}`
     : `
       <article class="card reference-empty">
-        <h3>No matches yet</h3>
-        <p>Try a broader word, switch tabs, or clear the search to browse the whole section.</p>
+        <h3>No matches in ${escapeHtml(label)}</h3>
+        <p>Try a broader word, switch sections, or clear the search to browse the full list.</p>
+        ${otherTabMatchesMarkup()}
       </article>
     `;
 
@@ -264,6 +337,13 @@ function setupReferenceTabs() {
       return;
     }
     setReferenceTab(button.dataset.referenceTab || "reference", { updateHash: true });
+  });
+
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-switch-tab]");
+    if (!button) return;
+    setReferenceTab(button.dataset.switchTab || "reference", { updateHash: true });
+    document.getElementById("reference-browser")?.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   // Arrow keys move focus and activation between tab buttons, per the
@@ -319,6 +399,16 @@ function setupReferenceSearch() {
     renderReference();
   });
 
+  search.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && search.value) {
+      event.preventDefault();
+      search.value = "";
+      state.query = "";
+      state.randomQuiz = [];
+      renderReference();
+    }
+  });
+
   document.addEventListener("click", (event) => {
     const button = event.target.closest("[data-clear-reference-search]");
     if (!button) return;
@@ -357,6 +447,7 @@ function setupQuizControls() {
 
     const bank = quizQuestionBank(visibleQuizItems());
     const requested = state.quizSize === "all" ? bank.length : Number(state.quizSize);
+    state.practiceAllOpen = false;
     state.randomQuiz = shuffleItems(bank).slice(0, Math.min(requested, bank.length));
     renderReference();
 
@@ -364,12 +455,87 @@ function setupQuizControls() {
       document.querySelector(".quiz-generator")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
+
+  document.addEventListener("click", (event) => {
+    const toggle = event.target.closest("[data-toggle-practice-answers]");
+    if (toggle) {
+      state.practiceAllOpen = !state.practiceAllOpen;
+      document.querySelectorAll(".quiz-random-list details.quiz-question").forEach((detail) => {
+        detail.open = state.practiceAllOpen;
+      });
+      toggle.textContent = state.practiceAllOpen ? "Hide all answers" : "Reveal all answers";
+      return;
+    }
+
+    const markBtn = event.target.closest("[data-mark-question]");
+    if (markBtn) {
+      const idx = Number(markBtn.dataset.markQuestion);
+      const nextStatus = markBtn.dataset.markStatus;
+      const item = state.randomQuiz[idx];
+      if (!item) return;
+      item.status = item.status === nextStatus ? undefined : nextStatus;
+      const openStates = [...document.querySelectorAll(".quiz-random-list details.quiz-question")].map((el) => el.open);
+      renderReference();
+      const restored = [...document.querySelectorAll(".quiz-random-list details.quiz-question")];
+      restored.forEach((el, i) => {
+        if (openStates[i] !== undefined) el.open = openStates[i];
+      });
+      restored[idx]?.querySelector(`[data-mark-status="${nextStatus}"]`)?.focus({ preventScroll: true });
+      return;
+    }
+
+    if (event.target.closest("[data-retry-missed]")) {
+      const missed = state.randomQuiz.filter((q) => q.status === "review").map((q) => ({ ...q, status: undefined }));
+      if (!missed.length) return;
+      state.practiceAllOpen = false;
+      state.randomQuiz = shuffleItems(missed);
+      renderReference();
+      return;
+    }
+
+    if (event.target.closest("[data-show-more-quizzes]")) {
+      state.quizPageLimit = (state.quizPageLimit || 24) + 24;
+      renderReference();
+      return;
+    }
+
+    if (event.target.closest("[data-show-all-quizzes]")) {
+      state.showAllQuizzes = true;
+      renderReference();
+    }
+  });
 }
 
-function setupReferenceHash() {
-  const applyHash = () => {
-    const { tab: tabName, quizTrackFilter } = parseHash(window.location.hash);
-    if (!referenceData[tabName]) return;
+function scrollToTargetFragment(hash) {
+  const id = asText(hash).replace(/^#/, "").split("?")[0];
+  if (!id) return false;
+  let target = document.getElementById(id);
+  if (!target && state.tab === "quizzes" && !state.showAllQuizzes) {
+    state.showAllQuizzes = true;
+    renderReference();
+    target = document.getElementById(id);
+  }
+  if (!target) return false;
+  if (target.tagName === "DETAILS" && !target.open) {
+    target.open = true;
+  }
+  const parentDetails = target.closest("details");
+  if (parentDetails && !parentDetails.open) {
+    parentDetails.open = true;
+  }
+  target.scrollIntoView({ behavior: "auto", block: "start" });
+  return true;
+}
+
+function setupReferenceHash(hadInitialHash) {
+  const applyHash = (fromInitialLoad = false) => {
+    const rawHash = window.location.hash;
+    if (!rawHash) return;
+    const { tab: tabName, quizTrackFilter } = parseHash(rawHash);
+    if (!referenceData[tabName]) {
+      scrollToTargetFragment(rawHash);
+      return;
+    }
     if (document.body.dataset.page === "quizzes" && tabName !== "quizzes") {
       window.location.replace("./quizzes.html#quizzes");
       return;
@@ -385,22 +551,30 @@ function setupReferenceHash() {
     if (tabName === "quizzes") {
       updateReferenceHash(tabName);
     }
-    document.getElementById("reference-browser")?.scrollIntoView({ behavior: "auto", block: "start" });
+    if (!fromInitialLoad || hadInitialHash) {
+      document.getElementById("reference-browser")?.scrollIntoView({ behavior: "auto", block: "start" });
+    }
   };
 
-  window.addEventListener("hashchange", applyHash);
-  applyHash();
+  window.addEventListener("hashchange", () => applyHash(false));
+  applyHash(true);
 }
 
-function bootstrapReference() {
+async function bootstrapReference() {
   const pageTab = document.body.dataset.referenceTab || "";
   const fixedTrack = document.body.dataset.quizTrack || "";
+  const hadInitialHash = Boolean(window.location.hash);
+  const summary = document.getElementById("reference-summary");
+  if (summary && !summary.textContent.trim()) {
+    summary.innerHTML = "<span>Loading</span><strong>Preparing entries…</strong>";
+  }
+  referenceData = await loadReferenceData();
   if (pageTab) {
     state.tab = pageTab;
   } else if (fixedTrack) {
     state.tab = "quizzes";
   }
-  if (document.body.dataset.page === "quizzes" && !window.location.hash) {
+  if (document.body.dataset.page === "quizzes" && !hadInitialHash) {
     history.replaceState(null, "", `#quizzes?track=${fixedTrack || "starter"}`);
   }
   loadQuizState();
@@ -415,7 +589,7 @@ function bootstrapReference() {
   setupReferenceSearch();
   setupQuizControls();
   renderReference();
-  setupReferenceHash();
+  setupReferenceHash(hadInitialHash);
 }
 
 if (typeof document !== "undefined" && typeof window !== "undefined") {
