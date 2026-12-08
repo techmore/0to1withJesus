@@ -2735,3 +2735,24 @@ body.drawer-open {
 
 #resource-grid [hidden], #resource-clear[hidden] { display: none; }
 #resource-result:empty { margin: 0; }
+
+.year-session {
+  margin-block: 1rem;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border-inline-start: .3rem solid var(--brand);
+  border-radius: var(--radius);
+  background: var(--surface-strong);
+}
+.year-session h2 { margin: .25rem 0; }
+.year-session .lesson-reading { max-width: 72ch; }
+.year-session [data-year-progress], .year-session [data-progress-note] { color: var(--muted); }
+.year-session [data-resume] { margin-block: .8rem; }
+[data-year] #lessons li[id] {
+  max-width: 82ch;
+  padding: .9rem .6rem;
+  border-block-end: 1px solid var(--line);
+}
+[data-year] #lessons li[id]:target { background: var(--brand-soft); }
+[data-year] .lesson-reading { margin: .55rem 0; line-height: 1.55; }
+.next-lesson-link { display: inline-block; margin-block: .45rem; }
+[data-year] .shelf-lessons { display: block; margin-top: .25rem; }

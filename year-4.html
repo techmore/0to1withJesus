@@ -15,8 +15,8 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,400..900;1,14..32,400..900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261208-4" />
-    <script defer src="./topbar.js?v=20261208-4"></script>
+    <link rel="stylesheet" href="./styles.css?v=20261208-5" />
+    <script defer src="./topbar.js?v=20261208-5"></script>
   </head>
   <body>
     <a class="skip-link" href="#top">Skip to content</a>
@@ -55,26 +55,30 @@
       <section class="roadmap-section">
         <p><a href="./roadmap.html#yearly-syllabus">Four-year syllabus</a></p>
         <h1>Year 4 · Preaching, ethics and pastoral care</h1>
-        <p data-progress-note>Bookmark a lesson to return to it.</p>
-        <strong data-year-progress="4" aria-live="polite"></strong>
-        <p data-resume hidden><a></a></p>
+        <div class="year-session" id="year-overview">
+          <strong data-year-progress="4" aria-live="polite"></strong>
+          <h2 data-session-heading>Your first lesson</h2>
+          <div data-next-reading><p class="lesson-reading"><b>Read</b> <a href="https://ebible.org/engwebp/1TI01.htm">All of 1 Timothy, then 4:6–16</a></p></div>
+          <p data-resume><a class="button button-primary" href="#preaching-1">Open lesson · Find the burden of a passage.</a></p>
+          <p data-progress-note>Bookmark a lesson to return to it.</p>
+        </div>
         <nav class="hero-actions" aria-label="Year 4 sections">
-          <a class="button button-primary" href="#books">Books in reading order</a>
+          <a class="button button-secondary" href="#books">Books in reading order</a>
           <a class="button button-secondary" href="#lessons">Lessons</a>
           <a class="button button-secondary" href="#pastoral-assessment">Assessment</a>
         </nav>
       </section>
       <section id="books" class="card list-card"><h2>Books in reading order</h2>
 <ol>
-<li><a href="https://ebible.org/engwebp/1TI01.htm">1 Timothy</a>. Begin with the whole letter and outline 4:6–16.</li>
-<li><a href="https://ebible.org/engwebp/TIT01.htm">Titus</a>. Mark the groups addressed in chapter 2.</li>
-<li><a href="https://ebible.org/engwebp/JAS01.htm">James</a>. Use the letter to prepare the three-session series.</li>
-<li><a href="https://www.newadvent.org/fathers/12024.htm">Augustine, <em>On Christian Doctrine</em></a>. Read book IV, chapters 10–15 after the three sermon reviews.</li>
-<li><a href="https://opc.org/BCO/BCO_2025.pdf#page=149">OPC <em>Directory for Public Worship</em></a>. Read II.A.2–3 for the practice service.</li>
-<li><a href="https://ebible.org/engwebp/1PE01.htm">1 Peter</a>. Start the pastoral-care term here.</li>
-<li><a href="https://ebible.org/engwebp/PSA013.htm">Psalms</a>. Read 13, 88 and 22 for the grief and follow-up visits.</li>
-<li><a href="https://www.who.int/publications/i/item/9789241548205">WHO and partners, <em>Psychological First Aid</em></a>. Read chapters 2–3 for the fictional displacement case.</li>
-<li><a href="https://lausanne.org/statement/lausanne-covenant">Lausanne Covenant</a>. Read sections 5 and 10 for the community-service unit.</li>
+<li><a href="https://ebible.org/engwebp/1TI01.htm">1 Timothy</a>. Begin with the whole letter and outline 4:6–16. <span class="shelf-lessons">Lessons: <a href="#preaching-1">Find the burden of a passage</a></span></li>
+<li><a href="https://ebible.org/engwebp/TIT01.htm">Titus</a>. Mark the groups addressed in chapter 2. <span class="shelf-lessons">Lessons: <a href="#preaching-2">Read for an audience</a></span></li>
+<li><a href="https://ebible.org/engwebp/JAS01.htm">James</a>. Use the letter to prepare the three-session series. <span class="shelf-lessons">Lessons: <a href="#preaching-3">Exegete before outlining</a>, <a href="#preaching-11">Design a series</a></span></li>
+<li><a href="https://www.newadvent.org/fathers/12024.htm">Augustine, <em>On Christian Doctrine</em></a>. Read book IV, chapters 10–15 after the three sermon reviews. <span class="shelf-lessons">Lessons: <a href="#preaching-7">Make the reasoning audible</a></span></li>
+<li><a href="https://opc.org/BCO/BCO_2025.pdf#page=149">OPC <em>Directory for Public Worship</em></a>. Read II.A.2–3 for the practice service. <span class="shelf-lessons">Lessons: <a href="#preaching-9">Read, pray and teach</a></span></li>
+<li><a href="https://ebible.org/engwebp/1PE01.htm">1 Peter</a>. Start the pastoral-care term here. <span class="shelf-lessons">Lessons: <a href="#care-1">Listening before offering counsel</a>, <a href="#care-7">Power and harm</a></span></li>
+<li><a href="https://ebible.org/engwebp/PSA013.htm">Psalms</a>. Read 13, 88 and 22 for the grief and follow-up visits. <span class="shelf-lessons">Lessons: <a href="#care-2">Praying with someone in grief</a>, <a href="#care-8">Presence and follow-up</a></span></li>
+<li><a href="https://www.who.int/publications/i/item/9789241548205">WHO and partners, <em>Psychological First Aid</em></a>. Read chapters 2–3 for the fictional displacement case. <span class="shelf-lessons">Lessons: <a href="#care-3">Practical support in distress</a></span></li>
+<li><a href="https://lausanne.org/statement/lausanne-covenant">Lausanne Covenant</a>. Read sections 5 and 10 for the community-service unit. <span class="shelf-lessons">Lessons: <a href="#care-9">Serve a wider community</a></span></li>
 </ol></section>
       <section id="lessons" class="roadmap-section"><h2>Lessons and practice</h2>
       <article class="card list-card" id="pastoral-practice">
@@ -83,34 +87,82 @@
           <p><strong>Reading shelf.</strong> Read 1 Timothy, Titus and James in the first term, then 1 Peter and Psalms 13, 22 and 88 in the second. The secondary readings are free: Augustine’s <a href="https://www.newadvent.org/fathers/12024.htm">On Christian Doctrine IV</a>, chapter II of the OPC <a href="https://opc.org/BCO/BCO_2025.pdf#page=149">Directory for Public Worship</a>, the <a href="https://lausanne.org/statement/lausanne-covenant">Lausanne Covenant</a>, and chapters 2–3 of the WHO and partners’ <a href="https://www.who.int/publications/i/item/9789241548205">Psychological First Aid guide</a>. Use the last reading for listening and practical support in distress. Use fictional people for case exercises and recordings.</p>
           <details open><summary>First term · From a passage to a sermon</summary>
             <ol>
-              <li id="preaching-1"><strong><a href="#preaching-1">Find the burden of a passage.</a></strong> Read 1 Timothy in one sitting and outline 4:6–16. What problem gives these instructions their urgency? Record a three-minute explanation, then underline every sentence in your notes that you can trace to a particular verse. Save this baseline recording.</li>
-              <li id="preaching-2"><strong><a href="#preaching-2">Read for an audience.</a></strong> Read Titus and identify the different audiences in chapter 2. Write one paraphrase of 2:11–14 for someone new to church and another for a longtime member. Compare what each version assumes the listener already knows.</li>
-              <li id="preaching-3"><strong><a href="#preaching-3">Exegete before outlining.</a></strong> Select James 1:19–27 for a short sermon. Compare two translations, trace two connecting words and check one important Greek form using your Year 1 tools. Write a one-page exegetical brief. Give your strongest reading and one defensible alternative.</li>
-              <li id="preaching-4"><strong><a href="#preaching-4">Study an early preacher.</a></strong> Read Chrysostom’s <a href="https://www.newadvent.org/fathers/230709.htm">Homily 9 on Second Timothy</a> beside 2 Timothy 3:14–4:6. Complete the <a href="./study/sermon-review.txt">sermon review sheet</a>. Identify the moment he moves from explaining Paul’s charge to addressing his own listeners.</li>
-              <li id="preaching-5"><strong><a href="#preaching-5">Study a Methodist sermon.</a></strong> Read Wesley’s <a href="https://nnuwesleycenter.whdl.org/sites/default/files/resource/book/EN_John_Wesley_001_salvation_by_faith_0.htm?language=en">Salvation by Faith</a> beside Ephesians 2:1–10. Write the objection you hear Wesley answering. Outline a two-minute response that begins where a skeptical guest might actually begin.</li>
-              <li id="preaching-6"><strong><a href="#preaching-6">Study a Presbyterian sermon.</a></strong> Watch Tim Keller’s <a href="https://www.youtube.com/watch?v=X1Glfn3KG_k">The Healing of Forgiveness</a> beside Mark 2:1–12. Record a timestamp where an illustration advances the argument. Compare Keller, Wesley and Chrysostom on who asks the hardest question in each sermon. File all three reviews.</li>
-              <li id="preaching-7"><strong><a href="#preaching-7">Make the reasoning audible.</a></strong> Read Augustine IV.10–15. Deliver your James sermon in eight minutes. Ask a listener for its main claim and the verse they remember, or replay it the following day and transcribe the transitions. Revise the first place where the logic disappears.</li>
-              <li id="preaching-8"><strong><a href="#preaching-8">Teach a different genre.</a></strong> Read Psalm 22 aloud. Mark the shift to praise and build an outline that preserves the lament. Deliver the opening five minutes twice, with two different illustrations. Which one allows the psalmist’s complaint to be heard most clearly?</li>
-              <li id="preaching-9"><strong><a href="#preaching-9">Read, pray and teach.</a></strong> Read the Directory for Public Worship II.A.2–3. Prepare a practice sequence with a spoken introduction, a Scripture reading, an explanation and a prayer. Record it and mark where the words of Scripture end and your interpretation begins.</li>
-              <li id="preaching-10"><strong><a href="#preaching-10">Examine an application.</a></strong> Read James 2:1–13. Imagine two guests, one with influence and one who has been overlooked. Draft an application for each, identify the responsibility of the host, and revise any sentence that puts the burden of change on the overlooked guest.</li>
-              <li id="preaching-11"><strong><a href="#preaching-11">Design a series.</a></strong> Plan three connected sessions on James 1:19–27, 2:1–13 and 3:1–12, or three comparable passages. For each supply a central claim, a difficult question, a discussion prompt and an application. Explain why this sequence matters.</li>
-              <li id="preaching-12"><strong><a href="#preaching-12">Preaching examination.</a></strong> Deliver the first session in 12–15 minutes, then answer a question about the passage without notes. Compare the recording with unit 1. Cite a timestamp where your teaching became clearer and revise a section where the listener still needs more evidence.</li>
+              <li id="preaching-1"><strong><a href="#preaching-1">Find the burden of a passage.</a></strong>
+                <p class="lesson-reading"><b>Read</b> <a href="https://ebible.org/engwebp/1TI01.htm">All of 1 Timothy, then 4:6–16</a></p>
+                <p>Outline 4:6–16. What problem gives these instructions their urgency? Record a three-minute explanation, then underline every sentence in your notes that you can trace to a particular verse. Save this baseline recording.</p></li>
+              <li id="preaching-2"><strong><a href="#preaching-2">Read for an audience.</a></strong>
+                <p class="lesson-reading"><b>Read</b> <a href="https://ebible.org/engwebp/TIT01.htm">All of Titus, especially chapter 2</a></p>
+                <p>Identify the audiences in chapter 2. Write one paraphrase of 2:11–14 for someone new to church and another for a longtime member. Compare what each version assumes the listener already knows.</p></li>
+              <li id="preaching-3"><strong><a href="#preaching-3">Exegete before outlining.</a></strong>
+                <p class="lesson-reading"><b>Read</b> <a href="https://www.biblegateway.com/passage/?search=James%201%3A19-27&amp;version=WEB">James 1:19–27</a></p>
+                <p>Compare two translations, trace two connecting words and check one important Greek form using your Year 1 tools. Write a one-page exegetical brief. Give your strongest reading and one defensible alternative.</p></li>
+              <li id="preaching-4"><strong><a href="#preaching-4">Study an early preacher.</a></strong>
+                <p class="lesson-reading"><b>Read</b> <a href="https://www.biblegateway.com/passage/?search=2%20Timothy%203%3A14-4%3A6&amp;version=WEB">2 Timothy 3:14–4:6</a> · <a href="https://www.newadvent.org/fathers/230709.htm">Chrysostom, Homily 9 on Second Timothy</a></p>
+                <p>Complete the <a href="./study/sermon-review.txt">sermon review sheet</a>. Identify the moment he moves from explaining Paul’s charge to addressing his own listeners.</p></li>
+              <li id="preaching-5"><strong><a href="#preaching-5">Study a Methodist sermon.</a></strong>
+                <p class="lesson-reading"><b>Read</b> <a href="https://www.biblegateway.com/passage/?search=Ephesians%202%3A1-10&amp;version=WEB">Ephesians 2:1–10</a> · <a href="https://nnuwesleycenter.whdl.org/sites/default/files/resource/book/EN_John_Wesley_001_salvation_by_faith_0.htm?language=en">Wesley, Salvation by Faith</a></p>
+                <p>Write the objection you hear Wesley answering. Outline a two-minute response that begins where a skeptical guest might actually begin.</p></li>
+              <li id="preaching-6"><strong><a href="#preaching-6">Study a Presbyterian sermon.</a></strong>
+                <p class="lesson-reading"><b>Read</b> <a href="https://www.biblegateway.com/passage/?search=Mark%202%3A1-12&amp;version=WEB">Mark 2:1–12</a> · <a href="https://www.youtube.com/watch?v=X1Glfn3KG_k">Watch Keller, The Healing of Forgiveness</a></p>
+                <p>Record a timestamp where an illustration advances the argument. Compare Keller, Wesley and Chrysostom on who asks the hardest question in each sermon. File all three reviews.</p></li>
+              <li id="preaching-7"><strong><a href="#preaching-7">Make the reasoning audible.</a></strong>
+                <p class="lesson-reading"><b>Read</b> <a href="https://www.newadvent.org/fathers/12024.htm">Augustine, On Christian Doctrine IV.10–15</a></p>
+                <p>Deliver your James sermon in eight minutes. Ask a listener for its main claim and the verse they remember, or replay it the following day and transcribe the transitions. Revise the first place where the logic disappears.</p></li>
+              <li id="preaching-8"><strong><a href="#preaching-8">Teach a different genre.</a></strong>
+                <p class="lesson-reading"><b>Read</b> <a href="https://www.biblegateway.com/passage/?search=Psalm%2022&amp;version=WEB">Psalm 22</a></p>
+                <p>Read the psalm aloud. Mark the shift to praise and build an outline that preserves the lament. Deliver the opening five minutes twice, with two different illustrations. Which one allows the psalmist’s complaint to be heard most clearly?</p></li>
+              <li id="preaching-9"><strong><a href="#preaching-9">Read, pray and teach.</a></strong>
+                <p class="lesson-reading"><b>Read</b> <a href="https://opc.org/BCO/BCO_2025.pdf#page=149">Directory for Public Worship II.A.2–3</a></p>
+                <p>Prepare a practice sequence with a spoken introduction, a Scripture reading, an explanation and a prayer. Record it and mark where the words of Scripture end and your interpretation begins.</p></li>
+              <li id="preaching-10"><strong><a href="#preaching-10">Examine an application.</a></strong>
+                <p class="lesson-reading"><b>Read</b> <a href="https://www.biblegateway.com/passage/?search=James%202%3A1-13&amp;version=WEB">James 2:1–13</a></p>
+                <p>Imagine two guests, one with influence and one who has been overlooked. Draft an application for each, identify the responsibility of the host, and revise any sentence that puts the burden of change on the overlooked guest.</p></li>
+              <li id="preaching-11"><strong><a href="#preaching-11">Design a series.</a></strong>
+                <p class="lesson-reading"><b>Read</b> <a href="https://www.biblegateway.com/passage/?search=James%201%3A19-27&amp;version=WEB">James 1:19–27</a> · <a href="https://www.biblegateway.com/passage/?search=James%202%3A1-13&amp;version=WEB">James 2:1–13</a> · <a href="https://www.biblegateway.com/passage/?search=James%203%3A1-12&amp;version=WEB">James 3:1–12</a> or three comparable passages</p>
+                <p>Plan three connected sessions. For each supply a central claim, a difficult question, a discussion prompt and an application. Explain why this sequence matters.</p></li>
+              <li id="preaching-12"><strong><a href="#preaching-12">Preaching examination.</a></strong>
+                <p class="lesson-reading"><b>Review</b> <a href="#preaching-11">Your three-session series outline</a> · <a href="#preaching-1">Your baseline recording assignment</a></p>
+                <p>Deliver the first session in 12–15 minutes, then answer a question about the passage without notes. Compare the recording with unit 1. Cite a timestamp where your teaching became clearer and revise a section where the listener still needs more evidence.</p></li>
             </ol>
           </details>
           <details><summary>Second term · Ethical judgment and care</summary>
             <ol>
-              <li id="care-1"><strong><a href="#care-1">Listening before offering counsel.</a></strong> Read James 1:19–27 and the first chapter of 1 Peter. In a fictional visit a neighbor says, “Everyone has a plan for me, but no one asks what I miss.” Rehearse an opening, a reflective response and a question. Write how your response would change if your first assumption were wrong.</li>
-              <li id="care-2"><strong><a href="#care-2">Praying with someone in grief.</a></strong> Compare Psalms 13 and 88, including their final lines. Write two short prayers that preserve their different endings. Rehearse asking whether the person would welcome prayer, and how you would continue the visit if they declined.</li>
-              <li id="care-3"><strong><a href="#care-3">Practical support in distress.</a></strong> Read chapters 2–3 of the psychological first aid guide. A storm has displaced a household from its home. Identify an immediate need, ask what support they want and offer one concrete connection. Name the point at which urgent danger calls for emergency help. Save a short follow-up plan.</li>
-              <li id="care-4"><strong><a href="#care-4">Confidentiality and trust.</a></strong> Read Proverbs 11:13 and 1 Peter 5:1–4. Someone shares a hardship privately; a well-meaning friend wants to put it on the prayer list. Script the conversation about permission, what could be shared and who could hear it. Write the public prayer you could offer without exposing the confidence.</li>
-              <li id="care-5"><strong><a href="#care-5">Money and conflicts of interest.</a></strong> Read 2 Corinthians 8:16–24 and James 2. A donor offers to fund meals if a relative gets the catering contract. Identify everyone affected, the facts still missing, two viable responses and who should make the decision. Draft a reasoned recommendation in 400 words.</li>
-              <li id="care-6"><strong><a href="#care-6">Conscience and disagreement.</a></strong> Read Romans 14:1–15:7 and 1 Corinthians 8. Two hosts disagree about a fellowship meal. State each person’s concern as they would recognize it. Propose a practical arrangement and one fact that would change your advice.</li>
-              <li id="care-7"><strong><a href="#care-7">Power and harm.</a></strong> Read Ezekiel 34:1–10 and 1 Peter 5:1–4. A fictional participant reports intimidation by a leader who also oversees complaints. Describe how you would hear the report, identify immediate safety needs and find a responsible person outside that reporting line. Identify where local safeguarding or professional advice is needed.</li>
-              <li id="care-8"><strong><a href="#care-8">Presence and follow-up.</a></strong> Read 1 Peter 3–4 and revisit Psalm 22. Rehearse a ten-minute visit with someone facing prolonged isolation. Close by offering two practical options and asking what follow-up is welcome. Evaluate the visit by what you learned about the person’s wishes.</li>
-              <li id="care-9"><strong><a href="#care-9">Serve a wider community.</a></strong> Read Luke 10:25–37 and Lausanne Covenant sections 5 and 10. Draft a response to a neighbor asking whether help depends on joining the church. Explain one budget or volunteer decision that would make your answer credible.</li>
-              <li id="care-10"><strong><a href="#care-10">Ethics examination.</a></strong> Choose an unfamiliar case: a volunteer is pressured to disclose visitors’ names, or two households seek the last available meal delivery. Write an 800-word decision memo covering facts, stakeholders, scriptural reasoning, options, a decision and a review date. Add the strongest objection and answer it.</li>
-              <li id="care-11"><strong><a href="#care-11">Care examination.</a></strong> Rehearse a fictional first visit and a follow-up. Ask a partner to change one fact halfway through, or draw one yourself: the person declines prayer, has lost transport, or asks for another helper. In 500 words explain how that changed your response and the limits of your role.</li>
-              <li id="care-12"><strong><a href="#care-12">Final teaching and defense.</a></strong> Deliver the remaining two sessions in your series. Use the assessment below to review the complete portfolio. Rework one teaching segment and one care decision, and identify exactly what prompted each change.</li>
+              <li id="care-1"><strong><a href="#care-1">Listening before offering counsel.</a></strong>
+                <p class="lesson-reading"><b>Read</b> <a href="https://www.biblegateway.com/passage/?search=James%201%3A19-27&amp;version=WEB">James 1:19–27</a> · <a href="https://www.biblegateway.com/passage/?search=1%20Peter%201&amp;version=WEB">1 Peter 1</a></p>
+                <p>In a fictional visit a neighbor says, “Everyone has a plan for me, but no one asks what I miss.” Rehearse an opening, a reflective response and a question. Write how your response would change if your first assumption were wrong.</p></li>
+              <li id="care-2"><strong><a href="#care-2">Praying with someone in grief.</a></strong>
+                <p class="lesson-reading"><b>Read</b> <a href="https://www.biblegateway.com/passage/?search=Psalm%2013&amp;version=WEB">Psalm 13</a> · <a href="https://www.biblegateway.com/passage/?search=Psalm%2088&amp;version=WEB">Psalm 88</a></p>
+                <p>Compare the final lines of both psalms. Write two short prayers that preserve their different endings. Rehearse asking whether the person would welcome prayer, and how you would continue the visit if they declined.</p></li>
+              <li id="care-3"><strong><a href="#care-3">Practical support in distress.</a></strong>
+                <p class="lesson-reading"><b>Read</b> <a href="https://www.who.int/publications/i/item/9789241548205">Psychological First Aid, chapters 2–3</a></p>
+                <p>A storm has displaced a household from its home. Identify an immediate need, ask what support they want and offer one concrete connection. Name the point at which urgent danger calls for emergency help. Save a short follow-up plan.</p></li>
+              <li id="care-4"><strong><a href="#care-4">Confidentiality and trust.</a></strong>
+                <p class="lesson-reading"><b>Read</b> <a href="https://www.biblegateway.com/passage/?search=Proverbs%2011%3A13&amp;version=WEB">Proverbs 11:13</a> · <a href="https://www.biblegateway.com/passage/?search=1%20Peter%205%3A1-4&amp;version=WEB">1 Peter 5:1–4</a></p>
+                <p>Someone shares a hardship privately; a well-meaning friend wants to put it on the prayer list. Script the conversation about permission, what could be shared and who could hear it. Write the public prayer you could offer without exposing the confidence.</p></li>
+              <li id="care-5"><strong><a href="#care-5">Money and conflicts of interest.</a></strong>
+                <p class="lesson-reading"><b>Read</b> <a href="https://www.biblegateway.com/passage/?search=2%20Corinthians%208%3A16-24&amp;version=WEB">2 Corinthians 8:16–24</a> · <a href="https://www.biblegateway.com/passage/?search=James%202&amp;version=WEB">James 2</a></p>
+                <p>A donor offers to fund meals if a relative gets the catering contract. Identify everyone affected, the facts still missing, two viable responses and who should make the decision. Draft a reasoned recommendation in 400 words.</p></li>
+              <li id="care-6"><strong><a href="#care-6">Conscience and disagreement.</a></strong>
+                <p class="lesson-reading"><b>Read</b> <a href="https://www.biblegateway.com/passage/?search=Romans%2014%3A1-15%3A7&amp;version=WEB">Romans 14:1–15:7</a> · <a href="https://www.biblegateway.com/passage/?search=1%20Corinthians%208&amp;version=WEB">1 Corinthians 8</a></p>
+                <p>Two hosts disagree about a fellowship meal. State each person’s concern as they would recognize it. Propose a practical arrangement and one fact that would change your advice.</p></li>
+              <li id="care-7"><strong><a href="#care-7">Power and harm.</a></strong>
+                <p class="lesson-reading"><b>Read</b> <a href="https://www.biblegateway.com/passage/?search=Ezekiel%2034%3A1-10&amp;version=WEB">Ezekiel 34:1–10</a> · <a href="https://www.biblegateway.com/passage/?search=1%20Peter%205%3A1-4&amp;version=WEB">1 Peter 5:1–4</a></p>
+                <p>A fictional participant reports intimidation by a leader who also oversees complaints. Describe how you would hear the report, identify immediate safety needs and find a responsible person outside that reporting line. Identify where local safeguarding or professional advice is needed.</p></li>
+              <li id="care-8"><strong><a href="#care-8">Presence and follow-up.</a></strong>
+                <p class="lesson-reading"><b>Read</b> <a href="https://www.biblegateway.com/passage/?search=1%20Peter%203-4&amp;version=WEB">1 Peter 3–4</a> · <a href="https://www.biblegateway.com/passage/?search=Psalm%2022&amp;version=WEB">Psalm 22</a></p>
+                <p>Rehearse a ten-minute visit with someone facing prolonged isolation. Close by offering two practical options and asking what follow-up is welcome. Evaluate the visit by what you learned about the person’s wishes.</p></li>
+              <li id="care-9"><strong><a href="#care-9">Serve a wider community.</a></strong>
+                <p class="lesson-reading"><b>Read</b> <a href="https://www.biblegateway.com/passage/?search=Luke%2010%3A25-37&amp;version=WEB">Luke 10:25–37</a> · <a href="https://lausanne.org/statement/lausanne-covenant">Lausanne Covenant §§5 and 10</a></p>
+                <p>Draft a response to a neighbor asking whether help depends on joining the church. Explain one budget or volunteer decision that would make your answer credible.</p></li>
+              <li id="care-10"><strong><a href="#care-10">Ethics examination.</a></strong>
+                <p class="lesson-reading"><b>Review</b> <a href="#care-4">Confidentiality case</a> · <a href="#care-5">Conflicts of interest case</a></p>
+                <p>Choose an unfamiliar case: a volunteer is pressured to disclose visitors’ names, or two households seek the last available meal delivery. Write an 800-word decision memo covering facts, stakeholders, scriptural reasoning, options, a decision and a review date. Add the strongest objection and answer it.</p></li>
+              <li id="care-11"><strong><a href="#care-11">Care examination.</a></strong>
+                <p class="lesson-reading"><b>Review</b> <a href="#care-1">First visit</a> · <a href="#care-8">Follow-up visit</a></p>
+                <p>Rehearse a fictional first visit and a follow-up. Ask a partner to change one fact halfway through, or draw one yourself: the person declines prayer, has lost transport, or asks for another helper. In 500 words explain how that changed your response and the limits of your role.</p></li>
+              <li id="care-12"><strong><a href="#care-12">Final teaching and defense.</a></strong>
+                <p class="lesson-reading"><b>Review</b> <a href="#preaching-11">Series outline</a> · <a href="#pastoral-assessment">Portfolio and defense criteria</a></p>
+                <p>Deliver the remaining two sessions in your series. Use the assessment below to review the complete portfolio. Rework one teaching segment and one care decision, and identify exactly what prompted each change.</p></li>
             </ol>
           </details>
           <h4 id="pastoral-assessment">Final assessment</h4>
@@ -121,6 +173,6 @@
       </section>
     </main>
     <footer class="footer"><a href="./roadmap.html#yearly-syllabus">All study years</a></footer>
-    <script type="module" src="./study-place.js?v=20261208-4"></script>
+    <script type="module" src="./study-place.js?v=20261208-5"></script>
   </body>
 </html>

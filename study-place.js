@@ -13,6 +13,9 @@ function setupStudyPlace() {
     sections.flatMap(([name, count]) => Array.from({ length: count }, (_, i) => name + "-" + (i + 1)))
   ]));
   const controls = new Map();
+  const readingPreview = document.querySelector("[data-next-reading]");
+  const nextLink = readingPreview ? document.createElement("a") : null;
+  if (nextLink) nextLink.className = "next-lesson-link";
   const resumeKey = latin ? "latest:latin" : "latest";
   const memory = new Map();
   let temporary = false;
@@ -66,6 +69,18 @@ function setupStudyPlace() {
     link.textContent = state.next
       ? "Continue " + name + " · " + (title || "Next unfinished lesson")
       : "Review " + name + " · All lessons complete";
+    if (readingPreview) {
+      const reading = controls.get(state.next)?.reading;
+      readingPreview.replaceChildren();
+      if (reading) readingPreview.append(reading.cloneNode(true));
+      link.textContent = state.next ? "Open lesson · " + title : "Review completed lessons";
+      document.querySelector("[data-session-heading]").textContent = state.next
+        ? (state.count ? "Your next lesson" : "Your first lesson")
+        : "Year " + track + " complete";
+      nextLink.href = link.href;
+      nextLink.textContent = state.next ? "Next unfinished lesson · " + title : "Back to year overview";
+      if (!state.next) nextLink.href = "#year-overview";
+    }
     resume.hidden = false;
     if (course) {
       for (const [id, { input }] of controls) input.checked = read("done:" + course + ":" + id) === "1";
@@ -101,10 +116,14 @@ function setupStudyPlace() {
     label.className = "lesson-completion";
     label.append(input, " Mark complete");
     item.append(label);
-    controls.set(item.id, { input, title });
+    controls.set(item.id, { input, title, reading: item.querySelector(".lesson-reading") });
     input.addEventListener("change", () => {
       write("done:" + course + ":" + item.id, input.checked ? "1" : null);
       write(resumeKey, course);
+      if (nextLink) {
+        nextLink.remove();
+        if (input.checked) item.append(nextLink);
+      }
       showProgress();
     });
   }
