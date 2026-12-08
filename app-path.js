@@ -60,4 +60,6 @@ export function setupFirstPath() {
   });
 
   render();
+  const summary = progress?.closest(".path-summary");
+  if (summary) summary.hidden = false;
 }

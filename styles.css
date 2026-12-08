@@ -728,6 +728,10 @@ h1 {
   margin-bottom: 0;
 }
 
+.path-summary[hidden] {
+  display: none;
+}
+
 .path-summary {
   display: flex;
   justify-content: space-between;
@@ -2685,5 +2689,16 @@ body.drawer-open {
     display: flex;
     align-items: center;
     font-size: 1rem;
+  }
+}
+
+/* Keep deep-linked course headings clear of the sticky navigation. */
+.roadmap-shell [id], #first-seven-days {
+  scroll-margin-top: 9rem;
+}
+
+@media (max-width: 760px) {
+  .roadmap-shell [id], #first-seven-days {
+    scroll-margin-top: 7rem;
   }
 }

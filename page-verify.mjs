@@ -11,13 +11,12 @@ const primaryNav = [
   ['./poetry.html', 'Poetry'],
   ['./resources.html', 'Resources'],
   ['./prayer.html', 'Prayer'],
-  ['./roadmap.html', 'Roadmap'],
+  ['./roadmap.html', 'Study roadmap'],
 ];
 
 const referenceNav = [
   ['./reference.html#vocabulary', 'Vocabulary'],
-  ['./reference.html#books', 'Books'],
-  ['./prayer.html', 'Prayer'],
+  ['./reference.html#books', 'Books of the Bible'],
   ['./reference.html#people', 'People'],
   ['./reference.html#locations', 'Locations'],
   ['./reference.html#timeline', 'Timeline'],

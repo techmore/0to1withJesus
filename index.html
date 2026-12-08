@@ -15,8 +15,8 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,400..900;1,14..32,400..900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261020-1" />
-    <script defer src="./topbar.js?v=20261020-1"></script>
+    <link rel="stylesheet" href="./styles.css?v=20261208-1" />
+    <script defer src="./topbar.js?v=20261208-1"></script>
   </head>
   <body>
     <a class="skip-link" href="#top">Skip to content</a>
@@ -36,13 +36,12 @@
           <a href="./poetry.html">Poetry</a>
           <a href="./resources.html">Resources</a>
           <a href="./prayer.html">Prayer</a>
-          <a href="./roadmap.html">Roadmap</a>
+          <a href="./roadmap.html">Study roadmap</a>
         </nav>
       </div>
       <nav class="topnav topnav-reference" aria-label="Reference">
         <a href="./reference.html#vocabulary">Vocabulary</a>
-        <a href="./reference.html#books">Books</a>
-        <a href="./prayer.html">Prayer</a>
+        <a href="./reference.html#books">Books of the Bible</a>
         <a href="./reference.html#people">People</a>
         <a href="./reference.html#locations">Locations</a>
         <a href="./reference.html#timeline">Timeline</a>
@@ -294,14 +293,24 @@
             answer one honest question, then keep going tomorrow.
           </p>
         </div>
-        <div class="path-summary">
+        <div class="path-summary" hidden>
           <div>
             <span class="path-summary-label">Progress</span>
             <strong id="path-progress-count">0 of 7 days</strong>
           </div>
           <button class="button button-secondary" type="button" id="path-reset">Reset progress</button>
         </div>
-        <div class="first-days-grid" id="first-days-grid"></div>
+        <div class="first-days-grid" id="first-days-grid">
+          <ol>
+            <li><a href="https://www.biblegateway.com/passage/?search=John+1&amp;version=NIV">John 1</a> · Who does John say Jesus is?</li>
+            <li><a href="https://www.biblegateway.com/passage/?search=John+2-3&amp;version=NIV">John 2-3</a> · What does Jesus say a person needs?</li>
+            <li><a href="https://www.biblegateway.com/passage/?search=John+4&amp;version=NIV">John 4</a> · Who does Jesus welcome?</li>
+            <li><a href="https://www.biblegateway.com/passage/?search=John+5-6&amp;version=NIV">John 5-6</a> · What are people looking for from Jesus?</li>
+            <li><a href="https://www.biblegateway.com/passage/?search=John+7-10&amp;version=NIV">John 7-10</a> · Why do people divide over Jesus?</li>
+            <li><a href="https://www.biblegateway.com/passage/?search=John+11-17&amp;version=NIV">John 11-17</a> · What does Jesus promise his followers?</li>
+            <li><a href="https://www.biblegateway.com/passage/?search=John+18-21&amp;version=NIV">John 18-21</a> · What does Jesus accomplish?</li>
+          </ol>
+        </div>
       </section>
 
       <section id="after-week-one" class="section next-path-section">
@@ -397,7 +406,7 @@
             <span class="track-pill">Long path</span>
             <h3>Mastery roadmap</h3>
             <p>A multi-year map for Scripture, history, traditions, language, and teaching.</p>
-            <a class="link" href="./roadmap.html">Roadmap</a>
+            <a class="link" href="./roadmap.html">Study roadmap</a>
           </article>
         </div>
       </section>
@@ -443,6 +452,6 @@
       <div id="guide-drawer-body"></div>
     </aside>
 
-    <script type="module" src="./page-home.js?v=20261020-1"></script>
+    <script type="module" src="./page-home.js?v=20261208-1"></script>
   </body>
 </html>
