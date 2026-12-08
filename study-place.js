@@ -41,15 +41,68 @@ function setupStudyPlace() {
     }
   }
 
-  function progress(track) {
-    const lessons = lists[track];
+  function progress(track, lessons = lists[track]) {
     const remaining = lessons.filter(id => read("done:" + track + ":" + id) !== "1");
     const count = lessons.length - remaining.length;
     return { next: remaining[0], count, total: lessons.length,
       summary: count + " of " + lessons.length + " lessons complete (" + Math.round(100 * count / lessons.length) + "%)" };
   }
 
+  // Read the assignments from the published course pages so edits to a lesson
+  // also update its roadmap card. Existing completion keys work for every track.
+  const trackViews = [];
+  async function loadTrack(card) {
+    const track = card.dataset.studyTrack;
+    const link = card.querySelector("[data-track-lesson]");
+    const path = link.href;
+    const status = card.querySelector("[data-track-status]");
+    const meter = card.querySelector("progress");
+    const preview = card.querySelector("[data-track-reading]");
+    try {
+      const response = await fetch(path);
+      if (!response.ok) throw new Error("Course unavailable");
+      const page = new DOMParser().parseFromString(await response.text(), "text/html");
+      const lessons = new Map();
+      for (const row of page.querySelectorAll("#lessons li[id]")) {
+        const title = row.querySelector(":scope > strong > a").textContent.trim();
+        const reading = document.createElement("p");
+        reading.className = "lesson-reading";
+        if (track === "latin") {
+          const courseReading = row.querySelector(":scope > p > a");
+          const passage = row.querySelector(":scope > p > b > a");
+          reading.append("Read ", courseReading.cloneNode(true), " · Translate ", passage.cloneNode(true));
+        } else {
+          const assignment = row.querySelector(".lesson-reading");
+          reading.append(...Array.from(assignment.childNodes, node => node.cloneNode(true)));
+        }
+        for (const anchor of reading.querySelectorAll("a[href]")) {
+          anchor.href = new URL(anchor.getAttribute("href"), path).href;
+        }
+        lessons.set(row.id, { title, reading });
+      }
+      if (!lessons.size) throw new Error("Course has no lessons");
+      const ids = Array.from(lessons.keys());
+      function refresh() {
+        const state = progress(track, ids);
+        const next = lessons.get(state.next);
+        status.textContent = temporary ? "Saved progress is unavailable in this browser." : state.summary;
+        meter.max = state.total;
+        meter.value = state.count;
+        meter.hidden = temporary;
+        preview.replaceChildren();
+        if (next) preview.append(next.reading);
+        link.href = path + "#" + (state.next || "lessons");
+        link.textContent = next ? "Open lesson · " + next.title : "Review completed lessons";
+      }
+      trackViews.push(refresh);
+      refresh();
+    } catch {
+      status.textContent = "Open the course to see your next assignment.";
+    }
+  }
+
   function showProgress() {
+    for (const refresh of trackViews) refresh();
     const latest = read(resumeKey);
     for (const group of document.querySelectorAll("[data-year-progress]")) {
       group.textContent = progress(group.dataset.yearProgress).summary;
@@ -136,6 +189,7 @@ function setupStudyPlace() {
     if (next) location.replace("#" + next);
   }
   openPlace();
+  for (const card of document.querySelectorAll("[data-study-track]")) loadTrack(card);
   window.addEventListener("hashchange", openPlace);
   window.addEventListener("pageshow", openPlace);
   window.addEventListener("storage", showProgress);

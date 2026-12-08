@@ -2756,3 +2756,17 @@ body.drawer-open {
 [data-year] .lesson-reading { margin: .55rem 0; line-height: 1.55; }
 .next-lesson-link { display: inline-block; margin-block: .45rem; }
 [data-year] .shelf-lessons { display: block; margin-top: .25rem; }
+
+.study-overview-heading { padding-block: 1.4rem .75rem; }
+.study-tracks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 1rem;
+  margin-block: 1rem 2rem;
+}
+.study-track { display: flex; flex-direction: column; gap: .5rem; padding: 1.2rem; }
+.study-track > p, .study-track h2, .study-track .lesson-reading { margin: 0; }
+.study-track h2 { font-size: 1.45rem; }
+.study-track progress { width: 100%; height: .55rem; accent-color: var(--brand); }
+.study-track [data-track-reading] { flex: 1; line-height: 1.55; padding-block: .4rem; }
+.study-track [data-track-status]:empty { display: none; }

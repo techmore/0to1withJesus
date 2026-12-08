@@ -16,8 +16,8 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="https://unpkg.com/@xyflow/react@12.10.1/dist/style.css" />
-    <link rel="stylesheet" href="./styles.css?v=20261208-5" />
-    <script defer src="./topbar.js?v=20261208-5"></script>
+    <link rel="stylesheet" href="./styles.css?v=20261208-6" />
+    <script defer src="./topbar.js?v=20261208-6"></script>
   </head>
   <body>
     <a class="skip-link" href="#top">Skip to content</a>
@@ -53,18 +53,60 @@
     </header>
 
     <main class="roadmap-shell" id="top" tabindex="-1">
-      <section class="roadmap-hero">
-        <div class="panel-card panel-card-glow">
-          <h1>Independent theology study</h1>
-          <p class="lede">Start Year 1 with 2 Timothy. Each year has its own reading list, lessons and assessment. Use the year list to see your progress.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="./year-1.html#year-one-books">Start the Year 1 reading list</a>
-            <a class="button button-secondary" href="#yearly-syllabus">Read the full syllabus</a>
-            <a class="button button-secondary" href="./year-1.html#sermon-review">Review a sermon</a>
-            <a class="button button-secondary" href="#flow">Explore study topics</a>
-          </div>
-        </div>
-        <aside class="roadmap-panel" id="ui-opportunities"><h2>Study by year</h2><p data-resume hidden><a></a></p><div data-legacy-year="1"><span id="year-one-books"></span>
+      <header class="study-overview-heading">
+        <h1>Study roadmap</h1>
+        <p>Read the assignment for each track, then open its first unfinished lesson. Progress is saved in this browser.</p>
+        <p data-resume hidden><a></a></p>
+        <nav class="hero-actions" aria-label="Roadmap sections">
+          <a href="#yearly-syllabus">Four-year syllabus</a>
+          <a href="#flow">Study topics</a>
+        </nav>
+      </header>
+
+      <section id="ui-opportunities" aria-label="Course progress" class="study-tracks">
+        <article class="study-track card" data-study-track="1">
+          <p class="eyebrow">Year 1</p>
+          <h2><a href="./year-1.html">Reading Scripture and Greek</a></h2>
+          <p data-track-status></p>
+          <progress aria-label="Year 1 progress" hidden></progress>
+          <div data-track-reading></div>
+          <p><a class="button button-secondary" data-track-lesson href="./year-1.html">Open year 1</a></p>
+        </article>
+        <article class="study-track card" data-study-track="2">
+          <p class="eyebrow">Year 2</p>
+          <h2><a href="./year-2.html">Hebrew and the Old Testament</a></h2>
+          <p data-track-status></p>
+          <progress aria-label="Year 2 progress" hidden></progress>
+          <div data-track-reading></div>
+          <p><a class="button button-secondary" data-track-lesson href="./year-2.html">Open year 2</a></p>
+        </article>
+        <article class="study-track card" data-study-track="3">
+          <p class="eyebrow">Year 3</p>
+          <h2><a href="./year-3.html">Doctrine, history and apologetics</a></h2>
+          <p data-track-status></p>
+          <progress aria-label="Year 3 progress" hidden></progress>
+          <div data-track-reading></div>
+          <p><a class="button button-secondary" data-track-lesson href="./year-3.html">Open year 3</a></p>
+        </article>
+        <article class="study-track card" data-study-track="4">
+          <p class="eyebrow">Year 4</p>
+          <h2><a href="./year-4.html">Preaching, ethics and pastoral care</a></h2>
+          <p data-track-status></p>
+          <progress aria-label="Year 4 progress" hidden></progress>
+          <div data-track-reading></div>
+          <p><a class="button button-secondary" data-track-lesson href="./year-4.html">Open year 4</a></p>
+        </article>
+        <article class="study-track card" data-study-track="latin">
+          <p class="eyebrow">Optional language course</p>
+          <h2><a href="./latin.html">Latin through John</a></h2>
+          <p data-track-status></p>
+          <progress aria-label="Optional language course progress" hidden></progress>
+          <div data-track-reading></div>
+          <p><a class="button button-secondary" data-track-lesson href="./latin.html">Open optional language course</a></p>
+        </article>
+      </section>
+      <div hidden>
+<div data-legacy-year="1"><span id="year-one-books"></span>
             <span id="seminary-study"></span>
             <span id="sermon-review"></span>
             <span id="first-term-practicum"></span>
@@ -97,7 +139,7 @@
             <span id="greek-25"></span>
             <span id="greek-26"></span>
             <span id="greek-27"></span>
-            <span id="greek-28"></span><a href="./year-1.html">Open Year 1 · Reading Scripture and Greek</a> <small class="year-progress" data-year-progress="1"></small></div>
+            <span id="greek-28"></span></div>
 <div data-legacy-year="2"><span id="hebrew-1"></span>
             <span id="hebrew-2"></span>
             <span id="hebrew-3"></span>
@@ -125,7 +167,7 @@
             <span id="hebrew-25"></span>
             <span id="hebrew-26"></span>
             <span id="hebrew-27"></span>
-            <span id="hebrew-28"></span><a href="./year-2.html">Open Year 2 · Hebrew and the Old Testament</a> <small class="year-progress" data-year-progress="2"></small></div>
+            <span id="hebrew-28"></span></div>
 <div data-legacy-year="3"><span id="doctrine-history"></span>
             <span id="history-1"></span>
             <span id="history-2"></span>
@@ -150,7 +192,7 @@
             <span id="doctrine-9"></span>
             <span id="doctrine-10"></span>
             <span id="doctrine-11"></span>
-            <span id="doctrine-12"></span><a href="./year-3.html">Open Year 3 · Doctrine, history and apologetics</a> <small class="year-progress" data-year-progress="3"></small></div>
+            <span id="doctrine-12"></span></div>
 <div data-legacy-year="4"><span id="pastoral-practice"></span>
             <span id="preaching-1"></span>
             <span id="preaching-2"></span>
@@ -176,10 +218,8 @@
             <span id="care-10"></span>
             <span id="care-11"></span>
             <span id="care-12"></span>
-            <span id="pastoral-assessment"></span><a href="./year-4.html">Open Year 4 · Preaching, ethics and pastoral care</a> <small class="year-progress" data-year-progress="4"></small></div>
-          <p><a href="./latin.html">Latin through John</a> · Optional course</p>
-        </aside>
-      </section>
+            <span id="pastoral-assessment"></span></div>
+      </div>
 
       <article class="card list-card" id="yearly-syllabus">
           <h2>Four-year independent study syllabus</h2>
@@ -191,7 +231,6 @@
             <li><strong><a href="./year-4.html">Year 4 · Preaching, ethics and care</a>.</strong> First term: read 1 Timothy, Titus, James and the OPC Directory for Public Worship. Work through the twelve-week fellowship path and review three preachers from different traditions. Second term: read 1 Peter and the lament psalms. Prepare a three-session teaching series, a pastoral case reflection and one original-language passage study. Show how Scripture, doctrine and the listener’s circumstances shape a concrete decision. Record a teaching session, gather feedback if possible and defend one revision orally. <a href="./year-4.html#pastoral-practice">Practice units</a> · <a href="./year-4.html#pastoral-assessment">Final assessment</a></li>
           </ol>
           <p><strong>Optional language course.</strong> <a href="./latin.html">Latin through John</a> pairs free university readings with translation practice and has its own completion record.</p>
-          <p><strong>Curriculum development: 100%.</strong> All five blocks have sequenced readings, practice assignments and a final assessment: foundations, interpretation, biblical languages, doctrine/history/apologetics, and advanced preaching/ethics/pastoral care. This figure tracks published teaching materials.</p>
         </article>
 
       <section id="flow" class="roadmap-section">
@@ -322,7 +361,7 @@
       <p><a href="https://techmore.github.io/">Part of Techmore</a></p>
     </footer>
 
-    <script defer src="./study-place.js?v=20261208-5"></script>
+    <script defer src="./study-place.js?v=20261208-6"></script>
     <script type="importmap">
       {
         "imports": {
@@ -335,6 +374,6 @@
         }
       }
     </script>
-    <script type="module" src="./roadmap.js?v=20261208-5"></script>
+    <script type="module" src="./roadmap.js?v=20261208-6"></script>
   </body>
 </html>
