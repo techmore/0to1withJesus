@@ -7,6 +7,7 @@ export const poetryWorks = [
     copy: "Read it as a vast imaginative argument about Genesis 1-3, Romans 5, and the drama of creaturely freedom. The goal is not to replace Scripture, but to make you return to Genesis with sharper questions about pride, trust, and grace.",
     scripture: ["Genesis 1-3", "Romans 5", "Revelation 12"],
     links: [
+      { label: "Read the poem with Doré's plates", href: "https://techmore.github.io/Paradise_Lost-The_Experience/read.html" },
       { label: "Amazon editions", href: amazonSearch("Paradise Lost John Milton annotated edition") },
       { label: "Yale Milton course", href: "https://oyc.yale.edu/english/engl-220" },
       { label: "YouTube deep dives", href: youtubeSearch("Paradise Lost Milton John Rogers lecture theology") },
@@ -18,6 +19,7 @@ export const poetryWorks = [
     copy: "Dante helps readers imagine moral consequence and spiritual desire. Pair Inferno with Jesus' teaching on judgment, Purgatorio with repentance and formation, and Paradiso with worship, resurrection hope, and the beatific vision.",
     scripture: ["Matthew 5-7", "1 Corinthians 13", "Revelation 21-22"],
     links: [
+      { label: "Inferno episode guide", href: "https://techmore.github.io/ascend-bookclub/books/inferno.html" },
       { label: "Amazon editions", href: amazonSearch("Dante Divine Comedy translation notes") },
       { label: "100 Days of Dante", href: "https://100daysofdante.com/" },
       { label: "YouTube deep dives", href: youtubeSearch("Dante Divine Comedy Christian theology lecture") },
